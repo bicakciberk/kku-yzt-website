@@ -128,8 +128,6 @@ function Home() {
   const events = toUiEvents(data.events);
   const next = upcomingEvent(events, Date.now());
   const past = events.filter((e) => e.status === "Geçmiş" && e.id !== next?.id).sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 4);
-  const [hqCategory, setHqCategory] = useState<string | null>(null);
-  const hqEvents = events.filter((e) => !hqCategory || e.tag === hqCategory).slice(0, 4);
 
 
   return <>
@@ -153,22 +151,9 @@ function Home() {
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
         </article>)}
       </div>
-      <aside className="yzt-hq-scene mx-auto mt-8 min-w-0 max-w-4xl" aria-labelledby="yzt-hq-title">
-        <div className="yzt-hq-card overflow-hidden rounded-lg border border-border bg-background">
+      <aside className="yzt-hq-scene mx-auto mt-8 min-w-0 max-w-4xl" aria-label="YZT etkinlik salonu">
+        <div className="yzt-hq-card overflow-hidden rounded-lg">
           <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[2/1] w-full object-cover md:aspect-[3/1]" />
-          <div className="p-4 md:p-5">
-            <h2 id="yzt-hq-title" className="t-h2">YZT HQ</h2>
-            <div className="mt-4 flex gap-1 border-b border-border pb-2" role="group" aria-label="YZT HQ etkinlik türleri">
-              {[["Atölye", "Atölye"], ["Seminer", "Seminer"], ["Gezi", "Teknik Gezi"]].map(([label, category]) => <button key={label} type="button" aria-pressed={hqCategory === category} onClick={() => setHqCategory(hqCategory === category ? null : category ?? null)} className={cn("rounded-md px-2.5 py-1 text-sm hover:bg-accent", hqCategory === category ? "bg-accent font-medium" : "text-muted-foreground")}>{label}</button>)}
-            </div>
-            <table className="hq-event-table mt-1 text-left text-[13px]" aria-label="YZT HQ etkinlikleri">
-              <tbody>{hqEvents.map((e) => <tr key={e.id} className="motion-event-row border-b border-border last:border-0">
-                <td className="py-3 pr-2 font-medium"><Link to="/events" className="hover:underline">{e.title}</Link></td>
-                <td className="py-3 text-right"><span className={cn("event-tag", eventCategoryClass(e.tag))}>{e.tag}</span></td>
-              </tr>)}</tbody>
-            </table>
-            {hqEvents.length === 0 && <p className="py-3 text-sm text-muted-foreground">Yeni etkinlik yakında</p>}
-          </div>
         </div>
         {next && <div className="mt-5 rounded-lg border border-border bg-background p-4">
           <p className="eyebrow">Sıradaki etkinlik</p>
@@ -201,17 +186,9 @@ function Home() {
       <div className={cn(containerClass, "text-center")}>
         <h2 id="community-sketch-title" className="mx-auto max-w-4xl text-[32px] font-bold leading-tight tracking-tight md:text-[48px]">Merak ederiz. Deneriz. Üretiriz.</h2>
         <img src={studentsSketch.url} alt="Laptopta kod yazan, el kaldırıp fikrini paylaşan ve küçük bir robotla çalışan üç öğrencinin siyah-beyaz el çizimi" width={2160} height={720} loading="lazy" className="mx-auto mt-8 h-auto w-full object-contain md:mt-10" />
-        <div className="mt-6 md:mt-8"><Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button></div>
-      </div>
-    </section>
-
-    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
-      <div className="rounded-lg border border-border p-6 md:p-8">
-        <h2 className="t-h1">{t.home_features_title}</h2>
-        <p className="mt-3 max-w-xl leading-7 text-muted-foreground">{t.footer_tagline} {t.about_stat4_note}</p>
-        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-          <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
-          <Button asChild variant="outline"><Link to="/contact">İletişim</Link></Button>
+        <div className="mt-6 md:mt-8">
+          <p className="mb-4 text-muted-foreground">Tüm bölümlere açık, ücretsiz ve ön koşulsuz.</p>
+          <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
         </div>
       </div>
     </section>
