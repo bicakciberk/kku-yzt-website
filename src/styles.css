@@ -272,7 +272,12 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
 .yzt-hq-note { position: absolute; z-index: 3; right: -14px; top: 155px; display: flex; align-items: flex-start; gap: 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); padding: 10px 12px; font-size: 11px; line-height: 1.6; transform: rotate(3deg); }
 @keyframes yzt-hq-enter { from { opacity: 0; } to { opacity: 1; } }
 @keyframes yzt-hq-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (max-width: 767px) { .yzt-hq-icons { display: none; } .yzt-hq-note { right: 10px; top: 105px; transform: none; } }
+@media (max-width: 767px) {
+  .cmdk-trigger, .yzt-hq-note, .site-header-join, .yzt-hq-icons { display: none; }
+  .hq-event-table { width: 100%; margin-inline: 0; table-layout: fixed; }
+  .hq-event-table td:first-child { width: 65%; overflow-wrap: anywhere; }
+  .hq-event-table td:last-child .event-tag { white-space: normal; }
+}
 @media (prefers-reduced-motion: reduce) { .yzt-hq-scene, .yzt-hq-icon { animation: none; } }
 
 /* Scoped team card and navigation refinements. */
