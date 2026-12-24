@@ -56,3 +56,5 @@ tail -3 roadmap.md
 - [x] Notion diliyle yeniden tasarım — 2. aşama: beyaz zemin, 6px buton / 8px kart, süssüz iç sayfalar; Etkinlikler tablosu, Takım ızgarası, sade İletişim.
 - [x] Sade bölüm, kart, buton, etkinlik satırı, SSS ve menü hareketlerini ekle; masaüstü, mobil ve hareket azaltma tercihini doğrula.
 - [x] Tüm etkinlik listelerinde hizayı koruyan 16px iç boşluk ve 6px köşeler; ana sayfada SVG bağlantı şeması, mobil ve hareket azaltma kontrolü.
+- [x] Takım fotoğraflarının kişiye özel kırpımını ve Fatma Nur Güzel'in alt merkez yakınlaştırmasını doğrula.
+- [x] Favicon bağlantısını v=2 ile yenile, eski ICO olmadığını ve 180px Apple simgesini doğrula.

@@ -6,10 +6,27 @@ import { siteDataQuery, toTeam } from "@/lib/site-data";
 
 type Member = { id: string; name: string; role: string; program: string; classYear: string; photo: string | null; linkedin: string | null };
 
+// Keep portrait framing independent for each person, including repeated cards.
+const portraitCrops: Record<string, { position: string; scale?: number; height?: string; origin?: string }> = {
+  "Ceren Öz": { position: "center center" },
+  "Bartu Bayram": { position: "center bottom" },
+  "Efe Burulday": { position: "center 12%" },
+  "Zehra Akyüz": { position: "center center" },
+  "Naz Mermeroğlu": { position: "center 50%" },
+  "Yahya Ay": { position: "center 85%" },
+  "Utku Ilgaz": { position: "center 38%" },
+  "Edanur Yıldırım": { position: "center 90%" },
+  "Eray Taşpunar": { position: "center 55%" },
+  "Fatma Nur Güzel": { position: "center bottom", scale: 1.15, height: "150%", origin: "bottom center" },
+  "Şadan Aydoğan": { position: "center 45%" },
+  "Yağmur Karasüleymanoğlu": { position: "center top" },
+};
+
 function MemberCard({ member, sub = false }: { member: Member; sub?: boolean }) {
   const Name = sub ? "h4" : "h3";
+  const crop = portraitCrops[member.name] ?? { position: "center 35%" };
   return <article className="team-member-card min-w-0 rounded-lg bg-background p-3">
-    {member.photo ? <img src={member.photo} alt={`${member.name} portresi`} className="aspect-square w-full rounded-lg object-cover object-top" loading="lazy" /> : <PhotoPlaceholder label={`${member.name} portresi`} portrait className="aspect-square" />}
+    {member.photo ? <div className="relative aspect-square overflow-hidden rounded-lg"><img src={member.photo} alt={`${member.name} portresi`} className="absolute inset-x-0 top-0 h-full w-full object-cover" style={{ objectPosition: crop.position, height: crop.height ?? "100%", transform: crop.scale ? `scale(${crop.scale})` : undefined, transformOrigin: crop.origin ?? "center" }} loading="lazy" /></div> : <PhotoPlaceholder label={`${member.name} portresi`} portrait className="aspect-square" />}
     <Name className="mt-3 break-words font-semibold leading-snug">{member.name}</Name>
     <p className="text-sm text-muted-foreground">{member.role}</p>
     <p className="text-sm text-muted-foreground">{[member.program, member.classYear].filter(Boolean).join(" · ")}</p>
