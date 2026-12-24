@@ -121,7 +121,7 @@ export function SiteFooter() {
         <div className="mt-4 flex flex-col gap-2.5 text-sm">{group.links.map(([to, label]) => <Link key={to} to={to} className="w-fit hover:text-primary">{label}</Link>)}</div>
       </div>)}
     </div>
-    <div className="border-t border-border"><div className={cn(containerClass, "flex flex-col gap-1 py-5 text-sm text-muted-foreground sm:flex-row sm:justify-between")}><p>© 2026 YZT. Tüm hakları saklıdır.</p><p>Öğrenciler tarafından, öğrenciler için.</p></div></div>
+    <div className="border-t border-border"><div className={cn(containerClass, "flex flex-col gap-1 py-5 text-sm text-muted-foreground sm:flex-row sm:justify-between")}><p>© 2026 YZT. Tüm hakları saklıdır.</p><p><a href="https://www.linkedin.com/in/berkbicakci" target="_blank" rel="noopener noreferrer" className="hover:underline">Berk Bıçakcı</a> tarafından geliştirildi</p></div></div>
   </footer>;
 }
 
