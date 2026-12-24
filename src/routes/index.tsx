@@ -140,7 +140,7 @@ function Home() {
           <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
         </div>
       </div>
-      <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-3" role="group" aria-label="Topluluk etkinlikleri">
+      <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:mt-[72px] md:grid-cols-3" role="group" aria-label="Topluluk etkinlikleri">
         {[
           { title: "Atölye", Icon: Wrench, description: t.about_work_atolye, iconClass: "home-hero-icon-workshop" },
           { title: "Seminer", Icon: Mic2, description: t.about_work_seminer, iconClass: "home-hero-icon-seminar" },
@@ -166,15 +166,18 @@ function Home() {
 
     {past.length > 0 && <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading title="Masadan, sahneden, yoldan." copy="Topluluğun son buluşmalarından kısa notlar." />
-      <ul className="mt-6 border-t border-border">
+      <ul className="home-recent-events mt-6 border-t border-border" aria-label="Son etkinlikler">
         {past.map((e) => <li key={e.id} className="border-b border-border">
-          <Link to="/events" className="motion-event-row -mx-4 group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
-            <p className="text-sm text-muted-foreground">{e.date}</p>
-            <div className="min-w-0">
-              <h3 className="t-title transition-colors group-hover:text-primary">{e.title}</h3>
-              <p className="mt-1 line-clamp-2 text-[15px] leading-6 text-muted-foreground">{e.desc}</p>
+          <Link to="/events" className="home-recent-event-row -mx-4">
+            <p className="home-recent-event-date text-xs tabular-nums text-muted-foreground">{e.date}</p>
+            <div className="home-recent-event-copy min-w-0">
+              <h3 className="text-[18px] font-semibold leading-6">{e.title}</h3>
+              <p className="mt-1 truncate text-[15px] leading-6 text-muted-foreground">{e.desc}</p>
             </div>
-            <span className={cn("event-tag w-fit", eventCategoryClass(e.tag))}>{e.tag}</span>
+            <div className="home-recent-event-meta flex items-center gap-3">
+              <span className={cn("event-tag", eventCategoryClass(e.tag))}>{e.tag}</span>
+              <ArrowRight aria-hidden="true" className="home-recent-event-arrow size-4 shrink-0 text-muted-foreground" />
+            </div>
           </Link>
         </li>)}
       </ul>

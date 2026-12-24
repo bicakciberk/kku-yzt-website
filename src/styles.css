@@ -275,6 +275,22 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
 .home-hero-icon-workshop { color: var(--hero-icon-workshop); }
 .home-hero-icon-seminar { color: var(--hero-icon-seminar); }
 .home-hero-icon-trip { color: var(--hero-icon-trip); }
+/* Recent home events: stable rows with matching pointer and keyboard emphasis. */
+.home-recent-events { --recent-event-hover: #F7F6F3; }
+.home-recent-event-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date meta" "copy copy"; align-items: center; gap: 12px 24px; padding: 24px 16px; border-radius: 8px; transition: background-color 150ms ease-out; }
+.home-recent-event-date { grid-area: date; width: 9.5rem; }
+.home-recent-event-copy { grid-area: copy; }
+.home-recent-event-meta { grid-area: meta; justify-self: end; }
+.home-recent-event-arrow { opacity: 1; transition: opacity 150ms ease-out; }
+.home-recent-event-row:focus-visible { background-color: var(--recent-event-hover); }
+@media (hover: hover) and (pointer: fine) {
+  .home-recent-event-arrow { opacity: 0; }
+  .home-recent-event-row:hover { background-color: var(--recent-event-hover); }
+  .home-recent-event-row:hover .home-recent-event-arrow, .home-recent-event-row:focus-visible .home-recent-event-arrow { opacity: 1; }
+}
+@media (min-width: 768px) {
+  .home-recent-event-row { grid-template-columns: 9.5rem minmax(0, 1fr) auto; grid-template-areas: "date copy meta"; gap: 32px; }
+}
 @media (min-width: 768px) { .home-hero-title { font-size: clamp(60px, 6.25vw, 80px); } }
 /* The YZT HQ scene stays fixed and enters softly once. */
 .yzt-hq-scene { position: relative; animation: yzt-hq-enter 300ms ease-out; }
