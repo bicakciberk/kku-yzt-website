@@ -11,6 +11,7 @@ import { eventTimeMs, upcomingEvent } from "@/lib/event-time";
 import { dailyFactIndex, formatTrDate, istanbulDateKey, siteDataQuery, toUiEvents } from "@/lib/site-data";
 import { useSiteText } from "@/lib/site-text";
 import { cn } from "@/lib/utils";
+import studentsSketch from "@/assets/yzt-students-sketch.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -195,6 +196,14 @@ function Home() {
       <div className="mt-6"><ArrowLink to="/events">Detay</ArrowLink></div>
       <YztConnectionDiagram />
     </section>}
+
+    <section aria-labelledby="community-sketch-title" className="w-full bg-background pb-12 lg:pb-16">
+      <div className={cn(containerClass, "text-center")}>
+        <h2 id="community-sketch-title" className="mx-auto max-w-4xl text-[32px] font-bold leading-tight tracking-tight md:text-[48px]">Merak ederiz. Deneriz. Üretiriz.</h2>
+        <img src={studentsSketch.url} alt="Laptopta kod yazan, el kaldırıp fikrini paylaşan ve küçük bir robotla çalışan üç öğrencinin siyah-beyaz el çizimi" width={2160} height={720} loading="lazy" className="mx-auto mt-8 h-auto w-full object-contain md:mt-10" />
+        <div className="mt-6 md:mt-8"><Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button></div>
+      </div>
+    </section>
 
     <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <div className="rounded-lg border border-border p-6 md:p-8">
