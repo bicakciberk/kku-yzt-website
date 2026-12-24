@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Events, team members and social posts live in Lovable Cloud tables and are read via `getSiteData` (src/lib/site-data.functions.ts) + `siteDataQuery`; why: the admin panel edits them without code changes.
-- Admin panel lives at the unguessable `/yzt-yonetim-k7x2` under `_authenticated` (redirects to `/auth`); public signup is disabled, so any signed-in user is an editor; why: small trusted team, no role system requested.
+- Admin panel lives at the unguessable `/yzt-yonetim-k7x2` under `_authenticated` (redirects to `/auth`); panel writes and inbox/log/storage reads require the `editor` role in `public.user_roles` (checked with `has_role` in RLS and in the route guard); signed URLs for site images are issued server-side with the admin client; why: a signed-in account alone must not grant panel access.
 - Uploaded images go to the private `site-media` bucket, stored as `storage://path` and turned into signed URLs server-side; why: workspace blocks public buckets.
 - Form submissions are saved to `applications`/`contact_messages` (anon insert only) alongside the Web3Forms email; panel activity is logged by the `log_panel_activity` DB trigger into read-only `activity_log`; why: trigger logging cannot be skipped or forged from the browser.
 - YZT Kart applications live in `yzt_card_applications`, are emailed through the shared Web3Forms flow, and are status-managed only by signed-in panel users; why: submissions must reach both email and the operational inbox.

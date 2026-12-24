@@ -43,7 +43,9 @@ export const getSiteData = createServerFn({ method: "GET" }).handler(async () =>
     .map((u) => u.slice(STORAGE_PREFIX.length));
   const signed: Record<string, string> = {};
   if (paths.length) {
-    const { data } = await sb.storage.from("site-media").createSignedUrls([...new Set(paths)], 60 * 60 * 24 * 7);
+    // Only paths referenced by public rows are signed; the bucket itself is not readable by visitors.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin.storage.from("site-media").createSignedUrls([...new Set(paths)], 60 * 60 * 24 * 7);
     data?.forEach((d) => { if (d.path && d.signedUrl) signed[d.path] = d.signedUrl; });
   }
   const resolve = (u: string | null) => (u && u.startsWith(STORAGE_PREFIX) ? signed[u.slice(STORAGE_PREFIX.length)] ?? null : u);
