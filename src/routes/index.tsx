@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, Instagram } from "lucide-react";
+import { ArrowRight, BookOpen, Bus, Instagram, Lightbulb, Mic2, Wrench } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FaqList, SponsorCta } from "@/components/extra-blocks";
@@ -93,6 +93,8 @@ function Home() {
   const events = toUiEvents(data.events);
   const next = upcomingEvent(events, Date.now());
   const past = events.filter((e) => e.status === "Geçmiş" && e.id !== next?.id).sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 4);
+  const [hqCategory, setHqCategory] = useState<string | null>(null);
+  const hqEvents = events.filter((e) => !hqCategory || e.tag === hqCategory).slice(0, 4);
 
 
   return <>
@@ -106,18 +108,33 @@ function Home() {
           <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
         </div>
       </div>
-      <aside className="rounded-lg border border-border p-5 md:p-6" aria-labelledby="next-event-title">
-        <p className="eyebrow">Sıradaki etkinlik</p>
-        {next ? <>
-          <h2 id="next-event-title" className="t-h2 mt-2">{next.title}</h2>
-          <p className="mt-2 text-[15px]">{next.date}{next.time ? ` · ${next.time}` : ""}</p>
-          {next.location && <p className="text-[15px] text-muted-foreground">{next.location}</p>}
-          <div className="mt-5"><Countdown target={eventTimeMs(next, "00:00")} /></div>
-          <div className="mt-5"><ArrowLink to="/events">Etkinliği incele</ArrowLink></div>
-        </> : <>
-          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover" />
-          <h2 id="next-event-title" className="t-h2 mt-4">Yeni etkinlik yakında</h2>
-        </>}
+      <aside className="yzt-hq-scene min-w-0" aria-labelledby="yzt-hq-title">
+        <div className="yzt-hq-card overflow-hidden rounded-lg border border-border bg-background">
+          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[2/1] w-full object-cover" />
+          <div className="p-4 md:p-5">
+            <h2 id="yzt-hq-title" className="t-h2">YZT HQ</h2>
+            <div className="mt-4 flex gap-1 border-b border-border pb-2" role="group" aria-label="YZT HQ etkinlik türleri">
+              {[["Atölye", "Atölye"], ["Seminer", "Seminer"], ["Gezi", "Teknik Gezi"]].map(([label, category]) => <button key={label} type="button" aria-pressed={hqCategory === category} onClick={() => setHqCategory(hqCategory === category ? null : category ?? null)} className={cn("rounded-md px-2.5 py-1 text-sm hover:bg-accent", hqCategory === category ? "bg-accent font-medium" : "text-muted-foreground")}>{label}</button>)}
+            </div>
+            <table className="mt-1 w-full text-left text-[13px]" aria-label="YZT HQ etkinlikleri">
+              <tbody>{hqEvents.map((e) => <tr key={e.id} className="border-b border-border last:border-0">
+                <td className="py-3 pr-2 font-medium"><Link to="/events" className="hover:underline">{e.title}</Link></td>
+                <td className="py-3 text-right"><span className={cn("event-tag", eventCategoryClass(e.tag))}>{e.tag}</span></td>
+              </tr>)}</tbody>
+            </table>
+            {hqEvents.length === 0 && <p className="py-3 text-sm text-muted-foreground">Yeni etkinlik yakında</p>}
+          </div>
+        </div>
+        <div aria-hidden="true" className="yzt-hq-icons">
+          {[Lightbulb, Wrench, Mic2, Bus].map((Icon, i) => <span key={i} className={`yzt-hq-icon yzt-hq-icon-${i + 1}`}><Icon className="size-4" strokeWidth={1.5} /></span>)}
+        </div>
+        <div className="yzt-hq-note"><BookOpen aria-hidden="true" className="size-3.5 text-muted-foreground" /><p>Merak ederiz.<br />Deneriz. Üretiriz.</p></div>
+        {next && <div className="mt-5 rounded-lg border border-border bg-background p-4">
+          <p className="eyebrow">Sıradaki etkinlik</p>
+          <h3 className="mt-2 font-semibold">{next.title}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{next.date}{next.time ? ` · ${next.time}` : ""}</p>
+          <div className="mt-4"><Countdown target={eventTimeMs(next, "00:00")} /></div>
+        </div>}
       </aside>
     </section>
 
