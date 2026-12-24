@@ -134,8 +134,7 @@ function Home() {
   return <>
     <section className={cn(containerClass, "grid gap-10 pb-12 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-14 lg:pb-16")}>
       <div className="min-w-0">
-        <p className="text-sm text-muted-foreground">Kırıkkale Üniversitesi · Öğrenci Topluluğu</p>
-        <h1 className="t-display mt-4">{t.home_hero_title}</h1>
+        <h1 className="t-display">{t.home_hero_title}</h1>
         <p className="mt-5 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
         <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
           <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
