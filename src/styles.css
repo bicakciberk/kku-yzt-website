@@ -272,6 +272,8 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
 /* Home hero only: centred opening and activity cards above the wide HQ. */
 .home-hero-title { font-size: 42px; font-weight: 700; line-height: 1.06; letter-spacing: -.045em; }
 .home-hero { --hero-icon-workshop: #2a9d99; --hero-icon-seminar: #dd5b00; --hero-icon-trip: #9b839b; }
+.home-hero-description { --hero-description-color: #55534E; color: var(--hero-description-color); }
+.home-hero-actions .action-button-text { height: 52px; }
 .home-hero-icon-workshop { color: var(--hero-icon-workshop); }
 .home-hero-icon-seminar { color: var(--hero-icon-seminar); }
 .home-hero-icon-trip { color: var(--hero-icon-trip); }

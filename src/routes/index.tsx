@@ -134,8 +134,8 @@ function Home() {
     <section className={cn(containerClass, "home-hero pb-12 pt-24 md:pt-28 lg:pb-16")}>
       <div className="min-w-0 text-center">
         <h1 className="home-hero-title mx-auto max-w-4xl">{t.home_hero_title}</h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
-        <div className="mt-7 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
+        <p className="home-hero-description mx-auto mt-5 max-w-xl text-[17px] leading-7 md:text-[20px]">{t.home_hero_text}</p>
+        <div className="home-hero-actions mt-7 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
           <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
         </div>
