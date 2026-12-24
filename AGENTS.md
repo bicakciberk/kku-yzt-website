@@ -18,4 +18,4 @@
 - Hakkımızda timeline milestones live in `timeline_milestones`, read through `getSiteData` and logged by a database trigger; why: editors can reorder and maintain the public history without code changes.
 - Partners live in `partners` table via getSiteData, logged by DB trigger; why: editable from panel.
 - Team leadership groups by role in `toTeam`; why: deputies appear once, next to the president.
-- Use Newsreader only for hero, page, and major section headings; all cards and interface copy use Figtree, because the site should read like a restrained editorial publication rather than a template.
+- Visual rules come from the root DESIGN.md; type uses one sans family through the `--font-sans`/`--font-display` tokens and colors/radii/shadows through tokens in src/styles.css; why: the user chose this design system for the whole site.

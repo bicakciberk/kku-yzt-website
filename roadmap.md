@@ -51,3 +51,6 @@ tail -3 roadmap.md
 - [x] Ana sayfadaki numaralı bölüm kalıplarını ve eş kutu tekrarını kır; Günün Bilgisi, SSS, sponsor bandı ve footer'ı sadeleştir.
 - [x] Site tipografisini Newsreader + Figtree (latin-ext) olarak güncelle; serif kullanımını ana başlıklarla sınırla, büyük harfli geniş aralıklı etiketleri azalt.
 - [x] Sert offset gölgeleri site genelinde azalt ve yalnız ana afiş ile YZT Kart önizlemesinde koru.
+
+- [x] Notion diliyle yeniden tasarım — 1. aşama: tasarım tokenları, menü, alt bilgi, buton/kart/başlık parçaları ve ana sayfa.
+- [ ] Notion diliyle yeniden tasarım — 2. aşama: iç sayfalar, oyunlar ve yönetim paneli (kullanıcının onayını bekliyor).

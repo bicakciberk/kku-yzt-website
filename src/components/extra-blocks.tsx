@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
 
 export function FaqList({ limit }: { limit?: number }) {
   const list = limit ? faqs.slice(0, limit) : faqs;
-  return <Accordion type="single" collapsible className="faq-list border-t border-foreground">
-    {list.map(([q, a], i) => <AccordionItem key={q} value={`q${i}`} className="border-b border-foreground">
-      <AccordionTrigger className="gap-5 py-6 text-left text-base font-semibold hover:no-underline md:text-lg">
+  return <Accordion type="single" collapsible className="faq-list border-t border-border">
+    {list.map(([q, a], i) => <AccordionItem key={q} value={`q${i}`} className="border-b border-border">
+      <AccordionTrigger className="gap-5 py-5 text-left text-[17px] font-semibold hover:no-underline">
         <span>{q}</span>
       </AccordionTrigger>
-      <AccordionContent className="max-w-3xl pb-6 text-base leading-7 text-muted-foreground">{a}</AccordionContent>
+      <AccordionContent className="max-w-2xl pb-6 text-base leading-7 text-muted-foreground">{a}</AccordionContent>
     </AccordionItem>)}
   </Accordion>;
 }
@@ -44,10 +44,10 @@ export function Timeline({ milestones }: { milestones: Pick<Database["public"]["
 
 export function SponsorCta() {
   const t = useSiteText();
-  return <section className="border-t border-border bg-brand-pale">
-    <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 md:grid-cols-[1fr_auto] md:items-center lg:px-8">
-      <div><p className="text-sm font-semibold text-brand-dark">Kurumsal iş birlikleri</p><h2 className="mt-3 max-w-4xl font-display text-4xl leading-tight md:text-5xl">{t.about_stat1_value} üyeye ulaşın; {t.about_stat2_value} etkinliğin atölye, konuşmacı ve üretim ortağı olun.</h2><p className="mt-4 max-w-3xl leading-7 text-muted-foreground">Markanızı kampüs buluşmalarında, etkinlik iletişiminde ve öğrenci projelerinde görünür kılan ölçülebilir destek paketleri hazırlıyoruz.</p></div>
-      <div className="flex flex-wrap gap-3"><Button asChild><Link to="/sponsor">Destek ol <ArrowRight /></Link></Button></div>
+  return <section className="mx-auto max-w-5xl px-5 pb-20 lg:px-8 lg:pb-28">
+    <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <div className="min-w-0"><p className="eyebrow">Kurumsal iş birlikleri</p><h2 className="t-h2 mt-3 max-w-2xl">{t.about_stat1_value} üyeye ulaşın; {t.about_stat2_value} etkinliğin atölye, konuşmacı ve üretim ortağı olun.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Markanızı kampüs buluşmalarında, etkinlik iletişiminde ve öğrenci projelerinde görünür kılan ölçülebilir destek paketleri hazırlıyoruz.</p></div>
+      <div><Button asChild variant="outline"><Link to="/sponsor">Destek ol <ArrowRight /></Link></Button></div>
     </div>
   </section>;
 }
