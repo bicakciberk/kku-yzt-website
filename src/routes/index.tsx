@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, BookOpen, Bus, Instagram, Lightbulb, Mic2, Wrench } from "lucide-react";
+import { ArrowRight, Bus, Instagram, Mic2, Wrench } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FaqList, SponsorCta } from "@/components/extra-blocks";
@@ -132,18 +132,29 @@ function Home() {
 
 
   return <>
-    <section className={cn(containerClass, "grid gap-10 pb-12 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-14 lg:pb-16")}>
-      <div className="min-w-0">
-        <h1 className="t-display">{t.home_hero_title}</h1>
-        <p className="mt-5 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
-        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+    <section className={cn(containerClass, "home-hero pb-12 pt-24 md:pt-28 lg:pb-16")}>
+      <div className="min-w-0 text-center">
+        <h1 className="home-hero-title mx-auto max-w-4xl">{t.home_hero_title}</h1>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
+        <div className="mt-7 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
           <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
         </div>
       </div>
-      <aside className="yzt-hq-scene min-w-0" aria-labelledby="yzt-hq-title">
+      <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-3" role="group" aria-label="Topluluk etkinlikleri">
+        {[
+          { title: "Atölye", Icon: Wrench, description: t.about_work_atolye, iconClass: "home-hero-icon-workshop" },
+          { title: "Seminer", Icon: Mic2, description: t.about_work_seminer, iconClass: "home-hero-icon-seminar" },
+          { title: "Gezi", Icon: Bus, description: t.about_work_gezi, iconClass: "home-hero-icon-trip" },
+        ].map(({ title, Icon, description, iconClass }) => <article key={title} className="rounded-lg border border-border bg-background p-5">
+          <Icon aria-hidden="true" className={cn("size-6", iconClass)} strokeWidth={1.75} />
+          <h2 className="mt-3 t-title">{title}</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+        </article>)}
+      </div>
+      <aside className="yzt-hq-scene mx-auto mt-8 min-w-0 max-w-4xl" aria-labelledby="yzt-hq-title">
         <div className="yzt-hq-card overflow-hidden rounded-lg border border-border bg-background">
-          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[2/1] w-full object-cover" />
+          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[2/1] w-full object-cover md:aspect-[3/1]" />
           <div className="p-4 md:p-5">
             <h2 id="yzt-hq-title" className="t-h2">YZT HQ</h2>
             <div className="mt-4 flex gap-1 border-b border-border pb-2" role="group" aria-label="YZT HQ etkinlik türleri">
@@ -158,10 +169,6 @@ function Home() {
             {hqEvents.length === 0 && <p className="py-3 text-sm text-muted-foreground">Yeni etkinlik yakında</p>}
           </div>
         </div>
-        <div aria-hidden="true" className="yzt-hq-icons">
-          {[Lightbulb, Wrench, Mic2, Bus].map((Icon, i) => <span key={i} className={`yzt-hq-icon yzt-hq-icon-${i + 1}`}><Icon className="size-4" strokeWidth={1.5} /></span>)}
-        </div>
-        <div className="yzt-hq-note"><BookOpen aria-hidden="true" className="size-3.5 text-muted-foreground" /><p>Merak ederiz.<br />Deneriz. Üretiriz.</p></div>
         {next && <div className="mt-5 rounded-lg border border-border bg-background p-4">
           <p className="eyebrow">Sıradaki etkinlik</p>
           <h3 className="mt-2 font-semibold">{next.title}</h3>

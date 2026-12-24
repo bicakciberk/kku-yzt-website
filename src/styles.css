@@ -269,25 +269,25 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
   .motion-menu { transform: none; }
 }
 
-/* The YZT HQ scene only: fixed card, softly floating edge icons. */
+/* Home hero only: centred opening and activity cards above the wide HQ. */
+.home-hero-title { font-size: 42px; font-weight: 700; line-height: 1.06; letter-spacing: -.045em; }
+.home-hero { --hero-icon-workshop: #2a9d99; --hero-icon-seminar: #dd5b00; --hero-icon-trip: #9b839b; }
+.home-hero-icon-workshop { color: var(--hero-icon-workshop); }
+.home-hero-icon-seminar { color: var(--hero-icon-seminar); }
+.home-hero-icon-trip { color: var(--hero-icon-trip); }
+@media (min-width: 768px) { .home-hero-title { font-size: clamp(60px, 6.25vw, 80px); } }
+/* The YZT HQ scene stays fixed and enters softly once. */
 .yzt-hq-scene { position: relative; animation: yzt-hq-enter 300ms ease-out; }
 .yzt-hq-scene.motion-card:hover { transform: none; box-shadow: none; }
 .yzt-hq-card { position: relative; z-index: 1; }
-.yzt-hq-icon { position: absolute; z-index: 2; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; background: var(--background); color: var(--muted-foreground); animation: yzt-hq-float 7s ease-in-out infinite; }
-.yzt-hq-icon-1 { left: -18px; top: 28px; animation-duration: 6s; }
-.yzt-hq-icon-2 { right: -18px; top: 112px; animation-duration: 8s; animation-delay: -2s; }
-.yzt-hq-icon-3 { left: -18px; top: 260px; animation-duration: 7s; animation-delay: -3s; }
-.yzt-hq-icon-4 { right: -18px; top: 330px; animation-duration: 6.5s; animation-delay: -1s; }
-.yzt-hq-note { position: absolute; z-index: 3; right: -14px; top: 155px; display: flex; align-items: flex-start; gap: 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--background); padding: 10px 12px; font-size: 11px; line-height: 1.6; transform: rotate(3deg); }
 @keyframes yzt-hq-enter { from { opacity: 0; } to { opacity: 1; } }
-@keyframes yzt-hq-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 767px) {
-  .cmdk-trigger, .yzt-hq-note, .site-header-join, .yzt-hq-icons { display: none; }
+  .cmdk-trigger, .site-header-join { display: none; }
   .hq-event-table { width: 100%; margin-inline: 0; table-layout: fixed; }
   .hq-event-table td:first-child { width: 65%; overflow-wrap: anywhere; }
   .hq-event-table td:last-child .event-tag { white-space: normal; }
 }
-@media (prefers-reduced-motion: reduce) { .yzt-hq-scene, .yzt-hq-icon { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .yzt-hq-scene { animation: none; } }
 
 /* Scoped team card and navigation refinements. */
 :root { --nav-highlight: #F1F1EF; }
