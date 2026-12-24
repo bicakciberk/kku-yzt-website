@@ -13,6 +13,7 @@ import { SiteFooter, SiteHeader } from "@/components/site";
 import { JoinConfettiLayer } from "@/components/join-confetti";
 import { PageLoadingBar, ScrollTopButton } from "@/components/site-extras";
 import { CommandPalette } from "@/components/command-palette";
+import { SiteMotion } from "@/components/site-motion";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -121,6 +122,7 @@ function RootComponent() {
       <PageLoadingBar />
       <SiteHeader />
       <main><Outlet /></main>
+      <SiteMotion />
       <SiteFooter />
       <JoinConfettiLayer />
       <ScrollTopButton />

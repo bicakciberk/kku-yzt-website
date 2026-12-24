@@ -54,3 +54,4 @@ tail -3 roadmap.md
 
 - [x] Notion diliyle yeniden tasarım — 1. aşama: tasarım tokenları, menü, alt bilgi, buton/kart/başlık parçaları ve ana sayfa.
 - [x] Notion diliyle yeniden tasarım — 2. aşama: beyaz zemin, 6px buton / 8px kart, süssüz iç sayfalar; Etkinlikler tablosu, Takım ızgarası, sade İletişim.
+- [x] Sade bölüm, kart, buton, etkinlik satırı, SSS ve menü hareketlerini ekle; masaüstü, mobil ve hareket azaltma tercihini doğrula.

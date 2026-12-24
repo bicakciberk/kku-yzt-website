@@ -192,3 +192,40 @@ body .uppercase{text-transform:none;letter-spacing:0}
 .cmdk-panel{overflow:hidden;background:var(--color-background)}
 .cmdk-head{background:var(--color-background);color:var(--color-muted-foreground);letter-spacing:0;text-transform:none;font-size:.75rem;font-weight:500}
 .cmdk-head-dot{display:none}
+
+/* Restrained, one-shot motion; no layout or content changes. */
+:root { --event-hover: #F7F7F5; --card-hover-shadow: 0 4px 12px rgb(25 25 25 / .055); }
+@keyframes section-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.motion-enter { animation: section-enter 300ms ease-out; }
+.motion-card { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.motion-event-row { transition: background-color 180ms ease-out; }
+.motion-event-arrow { transition: transform 180ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover { transform: translateY(-2px); box-shadow: var(--card-hover-shadow); }
+  .motion-event-row:hover { background-color: var(--event-hover); }
+  .motion-event-row:hover .motion-event-arrow { transform: translateX(3px); }
+}
+button, .motion-button { transition: scale 120ms ease-out, background-color 180ms ease-out, color 180ms ease-out; }
+button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active { scale: .98; }
+.site-header { border-bottom-color: transparent; transition: border-color 180ms ease-out; }
+.site-header[data-scrolled="true"] { border-bottom-color: var(--border); }
+.motion-menu { opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms; }
+.motion-menu[data-state="open"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }
+.motion-mobile-menu { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 200ms ease-out, opacity 200ms ease-out, visibility 200ms; }
+.motion-mobile-menu[data-state="open"] { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+@keyframes accordion-open { from { height: 0; opacity: 0; } to { height: var(--radix-accordion-content-height); opacity: 1; } }
+@keyframes accordion-close { from { height: var(--radix-accordion-content-height); opacity: 1; } to { height: 0; opacity: 0; } }
+.motion-accordion[data-state="open"] { animation: accordion-open 200ms ease-out; }
+.motion-accordion[data-state="closed"] { animation: accordion-close 200ms ease-out; }
+@keyframes menu-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes menu-close { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px); } }
+.motion-dropdown[data-state="open"] { animation: menu-open 180ms ease-out; }
+.motion-dropdown[data-state="closed"] { animation: menu-close 180ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .motion-enter { opacity: 1; transform: none; }
+  .motion-card:hover, .motion-event-row:hover .motion-event-arrow { transform: none; }
+  button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active { scale: none; }
+  .motion-menu { transform: none; }
+}

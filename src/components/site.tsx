@@ -39,17 +39,24 @@ function MoreMenu({ pathname }: { pathname: string }) {
   const active = moreNav.some(([to]) => to === pathname);
   return <div ref={ref} className="relative">
     <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="true" className={cn(navLinkClass, "flex items-center gap-1", active ? "font-semibold text-foreground" : "text-ink-secondary")}>Daha Fazla <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} /></button>
-    {open && <div className="absolute right-0 top-full mt-2 w-56 rounded-lg border border-border bg-popover p-1.5 shadow-elevated">
+    <div inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-menu absolute right-0 top-full mt-2 w-56 rounded-lg border border-border bg-popover p-1.5 shadow-elevated">
       {moreNav.map(([to, label]) => <Link key={to} to={to} className={cn("block rounded-sm px-3 py-2 text-[15px] hover:bg-accent", pathname === to ? "font-semibold text-foreground" : "text-ink-secondary")}>{label}</Link>)}
-    </div>}
+    </div>
   </div>;
 }
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
-  return <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-card">
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 0);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
     <div className={cn(containerClass, "flex h-16 items-center justify-between gap-4")}>
       <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="YZT ana sayfa">
         <span className="grid size-8 place-items-center rounded-md bg-foreground text-xs font-bold tracking-tight text-background">YZT</span>
@@ -64,12 +71,14 @@ export function SiteHeader() {
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
-    {open && <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2 lg:hidden">
+    <div id="mobile-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
+      <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
       <nav className="flex flex-col" aria-label="Mobil menü">
         {mobileNav.map(([to, label]) => <Link key={to} to={to} className={cn("border-b border-border py-3 text-base", pathname === to ? "font-semibold" : "text-ink-secondary")}>{label}</Link>)}
         <Button asChild className="mt-5 w-full"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
       </nav>
-    </div>}
+      </div></div>
+    </div>
   </header>;
 }
 

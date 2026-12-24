@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { CalendarPlus, Download } from "lucide-react";
+import { ArrowRight, CalendarPlus, Download } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { containerClass, eventCategoryClass, PageIntro, SloganMark } from "@/components/site";
@@ -42,7 +42,7 @@ function Events() {
         <div className={cn("hidden gap-4 border-b border-border px-4 py-2 text-[13px] text-muted-foreground md:grid", ROW)} aria-hidden="true"><span>Tarih</span><span>Etkinlik</span><span>Tür</span><span /></div>
         {shown.length === 0 && <p className="px-4 py-6 text-[15px] text-muted-foreground">Yeni etkinlik yakında</p>}
         <ul>
-          {shown.map((e) => <li key={e.id} className={cn("grid gap-x-4 gap-y-1.5 border-b border-border px-4 py-3.5 last:border-b-0 md:items-start", ROW)}>
+          {shown.map((e) => <li key={e.id} className={cn("motion-event-row grid gap-x-4 gap-y-1.5 border-b border-border px-4 py-3.5 last:border-b-0 md:items-start", ROW)}>
             <p className="text-sm text-muted-foreground md:pt-0.5">{e.date}</p>
             <div className="min-w-0">
               <h2 className="text-[15px] font-semibold">{e.title}</h2>
@@ -51,7 +51,7 @@ function Events() {
             </div>
             <span className={cn("event-tag w-fit", eventCategoryClass(e.tag))}>{e.tag}</span>
             <Dialog>
-              <DialogTrigger asChild><button type="button" className="w-fit text-sm font-medium text-primary underline-offset-4 hover:underline md:justify-self-end">Detay</button></DialogTrigger>
+              <DialogTrigger asChild><button type="button" className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline md:justify-self-end">Detay<ArrowRight aria-hidden="true" className="motion-event-arrow size-3" /></button></DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle className="t-h2">{e.title}</DialogTitle>

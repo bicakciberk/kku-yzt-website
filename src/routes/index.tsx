@@ -128,7 +128,7 @@ function Home() {
       <SectionHeading title="Masadan, sahneden, yoldan." copy="Topluluğun son buluşmalarından kısa notlar." />
       <ul className="mt-6 border-t border-border">
         {past.map((e) => <li key={e.id} className="border-b border-border">
-          <Link to="/events" className="group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
+          <Link to="/events" className="motion-event-row group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
             <p className="text-sm text-muted-foreground">{e.date}</p>
             <div className="min-w-0">
               <h3 className="t-title transition-colors group-hover:text-primary">{e.title}</h3>
