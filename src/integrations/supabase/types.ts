@@ -24,6 +24,7 @@ export type Database = {
           section: string
           summary: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string
@@ -56,6 +57,7 @@ export type Database = {
           status: string
           student_no: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department: string
@@ -90,6 +92,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -118,6 +121,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -142,6 +146,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -171,6 +176,7 @@ export type Database = {
           location: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -212,6 +218,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           date_text?: string
           door_text?: string
@@ -254,6 +261,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -284,6 +292,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -306,6 +315,7 @@ export type Database = {
           post_date: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -339,6 +349,7 @@ export type Database = {
           role: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           class_year?: string
           created_at?: string
@@ -375,6 +386,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -406,6 +418,7 @@ export type Database = {
           status: string
           student_no: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           department: string
