@@ -17,10 +17,10 @@ export const Route = createFileRoute("/toolbox")({
 function Toolbox() {
   return <>
     <PageIntro eyebrow="Araç Çantası" title="Masamızda ne var?"><p>Kurs değil, araç: kod yazarken, model eğitirken ve projeyi yayınlarken her gün açtığımız, çoğu ücretsiz servisler.</p></PageIntro>
-    <div className="mx-auto max-w-7xl px-5 pb-20 lg:px-8">
-      {toolbox.map((g, gi) => <section key={g.group} className="toolbox-group grid gap-8 border-t-2 border-foreground py-12 lg:grid-cols-[16rem_1fr]">
-        <div><p className="section-kicker">Araç grubu</p><h2 className="mt-3 font-display text-4xl">{g.group}</h2><p className="mt-2 text-sm text-muted-foreground">{g.note}</p></div>
-        <ul className="divide-y divide-border border-y border-foreground">
+    <div className="mx-auto max-w-5xl px-5 pb-10 lg:px-8">
+      {toolbox.map((g, gi) => <section key={g.group} className="toolbox-group grid gap-8 border-t border-border py-12 lg:grid-cols-[16rem_1fr]">
+        <div><p className="section-kicker">Araç grubu</p><h2 className="mt-3 font-display text-2xl">{g.group}</h2><p className="mt-2 text-sm text-muted-foreground">{g.note}</p></div>
+        <ul className="divide-y divide-border border-y border-border">
           {g.tools.map((t) => <li key={t.name}><a href={t.url} target="_blank" rel="noreferrer" className="toolbox-row group grid gap-1 py-5 sm:grid-cols-[12rem_1fr_auto] sm:items-center sm:gap-6">
             <span className="text-xl font-semibold">{t.name}</span>
             <span className="text-sm leading-6"><span className="font-bold text-brand-mid">{t.use}.</span> <span className="text-muted-foreground">{t.why}</span></span>
@@ -28,7 +28,7 @@ function Toolbox() {
           </a></li>)}
         </ul>
       </section>)}
-      <p className="border-t-2 border-foreground pt-8 text-sm">Araçları kurdun, peki şimdi ne çalışacaksın? <Link to="/roadmaps" className="border-b border-brand-light font-bold text-brand-dark">Yol Haritaları</Link></p>
+      <p className="border-t border-border pt-8 text-sm">Araçları kurdun, peki şimdi ne çalışacaksın? <Link to="/roadmaps" className="border-b border-border font-bold text-brand-dark">Yol Haritaları</Link></p>
     </div>
     <SloganMark />
   </>;

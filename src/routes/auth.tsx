@@ -34,13 +34,13 @@ function AuthPage() {
     navigate({ to: PANEL_PATH, replace: true });
   }
   return <section className="grid min-h-screen place-items-center bg-muted px-5 pt-24 pb-16">
-    <form onSubmit={submit} className="w-full max-w-md border border-foreground bg-background p-8" noValidate>
+    <form onSubmit={submit} className="w-full max-w-md rounded-lg border border-border bg-background p-8" noValidate>
       <span className="inline-grid size-11 place-items-center bg-primary text-primary-foreground"><LockKeyhole className="size-5" /></span>
-      <h1 className="mt-5 font-display text-4xl">Yönetim girişi</h1>
+      <h1 className="mt-5 font-display text-2xl">Yönetim girişi</h1>
       <p className="mt-2 text-sm text-muted-foreground">Yalnızca YZT ekibi için.</p>
       <label className="mt-6 block text-sm font-semibold">E-posta<input name="email" type="email" autoComplete="email" className={input} /></label>
       <label className="mt-4 block text-sm font-semibold">Şifre<input name="password" type="password" autoComplete="current-password" className={input} /></label>
-      {error && <p role="alert" className="mt-4 border-l-2 border-brand-dark pl-3 text-sm text-brand-dark">{error}</p>}
+      {error && <p role="alert" className="mt-4 text-sm text-brand-dark">{error}</p>}
       <Button type="submit" disabled={busy} className="mt-6 w-full">{busy ? <><Loader2 className="animate-spin" />Giriş yapılıyor...</> : "Giriş yap"}</Button>
     </form>
   </section>;

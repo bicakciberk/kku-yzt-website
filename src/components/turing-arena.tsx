@@ -128,13 +128,13 @@ export function TuringArena() {
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
       <div>
         {finished ? (
-          <div className="border border-foreground bg-card p-8 md:p-12">
+          <div className="rounded-lg border border-border bg-card p-8 md:p-12">
             <p className="eyebrow">Tur sonucu</p>
-            <p className="mt-6 font-display text-6xl leading-none font-semibold md:text-7xl">
+            <p className="mt-6 font-display text-2xl leading-none font-semibold md:text-3xl">
               {score}
               <span className="text-muted-foreground">/{ROUND_SIZE}</span>
             </p>
-            <h3 className="mt-6 font-sans text-3xl leading-tight font-semibold">{badgeFor(score).title}</h3>
+            <h3 className="mt-6 font-sans text-xl leading-tight font-semibold">{badgeFor(score).title}</h3>
             <p className="mt-3 max-w-md leading-7 text-muted-foreground">{badgeFor(score).note}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {history.map((hit, position) => (
@@ -155,19 +155,19 @@ export function TuringArena() {
           <div>
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
               <p className="eyebrow">{current.category}</p>
-              <p className="text-sm font-bold tracking-wide">
+              <p className="text-sm font-bold">
                 {index + 1} / {round.length}
               </p>
             </div>
-            <div className="turing-quote mt-8 border border-foreground bg-card p-8 md:p-12">
-              <span className="font-display text-6xl leading-none text-brand-pale" aria-hidden>
+            <div className="turing-quote mt-8 rounded-lg border border-border bg-card p-8 md:p-12">
+              <span className="font-display text-2xl leading-none text-brand-pale" aria-hidden>
                 “
               </span>
               <p className="mt-2 font-display text-2xl leading-9 md:text-3xl md:leading-[2.9rem]">{current.text}</p>
             </div>
 
             {answer ? (
-              <div className="mt-8 border border-foreground p-6 md:p-8">
+              <div className="mt-8 rounded-lg border border-border p-6 md:p-8">
                 <div className="flex items-center gap-3">
                   {answer === current.source ? (
                     <>
@@ -219,16 +219,16 @@ export function TuringArena() {
       </div>
 
       <aside>
-        <div className="border border-foreground p-6">
+        <div className="rounded-lg border border-border p-6">
           <p className="eyebrow">Durum</p>
           <dl className="mt-5 space-y-4 text-sm">
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-muted-foreground">Bu tur</dt>
-              <dd className="font-display text-3xl leading-none font-semibold">{score}</dd>
+              <dd className="font-display text-xl leading-none font-semibold">{score}</dd>
             </div>
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-muted-foreground">En iyi skorun</dt>
-              <dd className="font-display text-3xl leading-none font-semibold">{best}</dd>
+              <dd className="font-display text-xl leading-none font-semibold">{best}</dd>
             </div>
           </dl>
           <div className="mt-6 flex flex-wrap gap-2">
@@ -244,7 +244,7 @@ export function TuringArena() {
             })}
           </div>
         </div>
-        <div className="mt-8 border border-foreground p-6 text-sm leading-6">
+        <div className="mt-8 rounded-lg border border-border p-6 text-sm leading-6">
           <p className="font-bold">Nasıl oynanır?</p>
           <p className="mt-3 text-muted-foreground">
             Ekrandaki metni oku ve kimin yazdığını tahmin et. Beş metnin sonunda unvanını öğrenip sonucunu paylaşabilirsin.

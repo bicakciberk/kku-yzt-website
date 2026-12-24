@@ -76,7 +76,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   const t = useSiteText();
   return <footer className="border-t border-border bg-background text-ink-secondary">
-    <div className={cn(containerClass, "grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-16")}>
+    <div className={cn(containerClass, "grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-12")}>
       <div className="min-w-0 text-sm">
         <span className="grid size-9 place-items-center rounded-md bg-foreground text-xs font-bold tracking-tight text-background">YZT</span>
         <p className="mt-4 max-w-xs font-medium text-foreground">Kırıkkale Üniversitesi Yapay Zeka Topluluğu</p>
@@ -106,20 +106,20 @@ export function DecorativeMotif(_props: MotifProps) { return null; }
 
 export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
   const label = eyebrow.split(" · ")[0] ?? eyebrow;
-  return <section className="pb-12 pt-28 md:pb-16 md:pt-36">
+  return <section className="pb-6 pt-24 md:pb-8 md:pt-28">
     <div className={containerClass}>
       <p className="eyebrow">{label}</p>
       <h1 className="t-display mt-4 max-w-3xl">{title}</h1>
-      <div className="mt-5 max-w-2xl text-lg leading-7 text-muted-foreground">{children}</div>
+      <div className="mt-4 max-w-2xl text-lg leading-7 text-muted-foreground">{children}</div>
     </div>
   </section>;
 }
 
 /** Quiet image well shown while a real photo is missing: no labels, no decoration. */
 export function PhotoPlaceholder({ label, className, portrait = false }: { label: string; className?: string; portrait?: boolean; index?: number; framed?: boolean; showTicket?: boolean }) {
-  const initials = label.split(/\s+/).slice(0, 2).map((word) => word.charAt(0).toLocaleUpperCase("tr-TR")).join("");
-  return <div role="img" aria-label={label} className={cn("grid place-items-center rounded-lg border border-border bg-muted", portrait ? "aspect-[4/5]" : "aspect-[16/10]", className)}>
-    {portrait && <span aria-hidden="true" className="text-3xl font-semibold tracking-tight text-ink-faint">{initials}</span>}
+  const initials = label.replace(/ portresi$/, "").split(/\s+/).slice(0, 2).map((word) => word.charAt(0).toLocaleUpperCase("tr-TR")).join("");
+  return <div role="img" aria-label={label} className={cn("grid place-items-center rounded-lg bg-accent", portrait ? "aspect-[4/5]" : "aspect-[16/10]", className)}>
+    {portrait && <span aria-hidden="true" className="text-2xl font-semibold tracking-tight text-ink-faint">{initials}</span>}
   </div>;
 }
 
@@ -127,7 +127,7 @@ export function SectionHeading({ eyebrow, title, copy }: { eyebrow?: string; tit
   return <div>
     {eyebrow && <p className="section-kicker">{eyebrow}</p>}
     <h2 className={cn("t-h1 max-w-2xl", eyebrow && "mt-3")}>{title}</h2>
-    {copy && <p className="mt-4 max-w-2xl text-lg leading-7 text-muted-foreground">{copy}</p>}
+    {copy && <p className="mt-2 max-w-2xl leading-7 text-muted-foreground">{copy}</p>}
   </div>;
 }
 

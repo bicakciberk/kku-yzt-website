@@ -53,4 +53,4 @@ tail -3 roadmap.md
 - [x] Sert offset gölgeleri site genelinde azalt ve yalnız ana afiş ile YZT Kart önizlemesinde koru.
 
 - [x] Notion diliyle yeniden tasarım — 1. aşama: tasarım tokenları, menü, alt bilgi, buton/kart/başlık parçaları ve ana sayfa.
-- [ ] Notion diliyle yeniden tasarım — 2. aşama: iç sayfalar, oyunlar ve yönetim paneli (kullanıcının onayını bekliyor).
+- [x] Notion diliyle yeniden tasarım — 2. aşama: beyaz zemin, 6px buton / 8px kart, süssüz iç sayfalar; Etkinlikler tablosu, Takım ızgarası, sade İletişim.

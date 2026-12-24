@@ -34,8 +34,8 @@ export function Timeline({ milestones }: { milestones: Pick<Database["public"]["
     {milestones.map((m, i) => <li key={m.id} className={cn("timeline-item", i % 2 ? "timeline-right" : "timeline-left")}>
       <span className={cn("timeline-marker", `timeline-marker-${i % 3}`)} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
       <div className="timeline-card">
-        <p className="text-xs font-bold uppercase tracking-wider text-brand-light">{m.period}</p>
-        <h3 className="mt-2 font-sans text-3xl">{m.title}</h3>
+        <p className="text-xs font-bold uppercase text-brand-light">{m.period}</p>
+        <h3 className="mt-2 font-sans text-xl">{m.title}</h3>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">{m.description}</p>
       </div>
     </li>)}
@@ -44,7 +44,7 @@ export function Timeline({ milestones }: { milestones: Pick<Database["public"]["
 
 export function SponsorCta() {
   const t = useSiteText();
-  return <section className="mx-auto max-w-5xl px-5 pb-20 lg:px-8 lg:pb-28">
+  return <section className="mx-auto max-w-5xl px-5 pb-12 lg:px-8 lg:pb-16">
     <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <div className="min-w-0"><p className="eyebrow">Kurumsal iş birlikleri</p><h2 className="t-h2 mt-3 max-w-2xl">{t.about_stat1_value} üyeye ulaşın; {t.about_stat2_value} etkinliğin atölye, konuşmacı ve üretim ortağı olun.</h2><p className="mt-3 max-w-2xl text-muted-foreground">Markanızı kampüs buluşmalarında, etkinlik iletişiminde ve öğrenci projelerinde görünür kılan ölçülebilir destek paketleri hazırlıyoruz.</p></div>
       <div><Button asChild variant="outline"><Link to="/sponsor">Destek ol <ArrowRight /></Link></Button></div>

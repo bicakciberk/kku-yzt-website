@@ -249,7 +249,7 @@ export function AiEvolution() {
         </p>
       </div>
 
-      <aside className="border-t-2 border-brand-mid pt-5 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-7">
+      <aside className="border-t border-border pt-5 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-7">
         <p className="eyebrow">Evrim basamakları</p>
         <ol className="mt-6 space-y-2 text-sm">
           {Object.entries(STAGES).slice(0, 11).map(([value, stage]) => (
@@ -260,7 +260,7 @@ export function AiEvolution() {
             </li>
           ))}
         </ol>
-        <div className="mt-8 flex items-start gap-3 border border-foreground p-5 text-sm leading-6">
+        <div className="mt-8 flex items-start gap-3 rounded-lg border border-border p-5 text-sm leading-6">
           <Trophy className="mt-0.5 size-5 shrink-0 text-brand-mid" />
           <p>2048'e, yani AGI'ye ulaşmak hedef. Sonrası sonsuz mod.</p>
         </div>

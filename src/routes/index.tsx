@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FaqList, SponsorCta } from "@/components/extra-blocks";
 import { InstaPulse } from "@/components/insta-pulse";
 import { launchJoinConfetti } from "@/components/join-confetti";
-import { ArrowLink, containerClass, SectionHeading } from "@/components/site";
+import { ArrowLink, containerClass, eventCategoryClass, SectionHeading } from "@/components/site";
 import { eventTimeMs, upcomingEvent } from "@/lib/event-time";
 import { dailyFactIndex, formatTrDate, istanbulDateKey, siteDataQuery, toUiEvents } from "@/lib/site-data";
 import { useSiteText } from "@/lib/site-text";
@@ -60,8 +60,8 @@ function Countdown({ target }: { target: number }) {
   const x = left ?? 0;
   const parts = [Math.floor(x / 86400000), Math.floor(x / 3600000) % 24, Math.floor(x / 60000) % 60, Math.floor(x / 1000) % 60];
   return <div className="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Etkinliğe kalan süre">
-    {parts.map((value, i) => <div key={COUNTDOWN_LABELS[i]} className="rounded-lg bg-background px-1 py-4 text-center">
-      <p className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{left === null ? "–" : String(value).padStart(2, "0")}</p>
+    {parts.map((value, i) => <div key={COUNTDOWN_LABELS[i]} className="rounded-md border border-border px-1 py-3 text-center">
+      <p className="text-2xl font-bold tabular-nums tracking-tight">{left === null ? "–" : String(value).padStart(2, "0")}</p>
       <p className="mt-1 text-xs text-muted-foreground">{COUNTDOWN_LABELS[i]}</p>
     </div>)}
   </div>;
@@ -77,8 +77,8 @@ function DailyFact({ facts }: { facts: { id: string; content: string }[] }) {
   }, []);
   const fact = facts[day ? dailyFactIndex(day, facts.length) : -1];
   if (!fact) return null;
-  return <section aria-labelledby="daily-fact-title" className={cn(containerClass, "pb-16 lg:pb-24")}>
-    <div className="rounded-lg border border-border bg-card p-5 md:p-6">
+  return <section aria-labelledby="daily-fact-title" className={cn(containerClass, "pb-12 lg:pb-16")}>
+    <div className="rounded-lg border border-border p-5">
       <h2 id="daily-fact-title" className="eyebrow">Günün bilgisi</h2>
       <p className="mt-2 max-w-3xl leading-7">{fact.content}</p>
     </div>
@@ -102,58 +102,57 @@ function Home() {
   ] as const;
 
   return <>
-    <section className={cn(containerClass, "pb-16 pt-32 md:pb-20 md:pt-40")}>
-      <p className="badge-pill">Kırıkkale Üniversitesi · Öğrenci Topluluğu</p>
-      <h1 className="t-display mt-6 max-w-3xl">{t.home_hero_title}</h1>
-      <p className="mt-6 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <Button asChild size="lg"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
-        <Button asChild variant="outline" size="lg"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
+    <section className={cn(containerClass, "grid gap-10 pb-12 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-14 lg:pb-16")}>
+      <div className="min-w-0">
+        <p className="text-sm text-muted-foreground">Kırıkkale Üniversitesi · Öğrenci Topluluğu</p>
+        <h1 className="t-display mt-4">{t.home_hero_title}</h1>
+        <p className="mt-5 max-w-xl text-lg leading-7 text-muted-foreground">{t.home_hero_text}</p>
+        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row">
+          <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
+          <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
+        </div>
       </div>
+      <aside className="rounded-lg border border-border p-5 md:p-6" aria-labelledby="next-event-title">
+        <p className="eyebrow">Sıradaki etkinlik</p>
+        {next ? <>
+          <h2 id="next-event-title" className="t-h2 mt-2">{next.title}</h2>
+          <p className="mt-2 text-[15px]">{next.date}{next.time ? ` · ${next.time}` : ""}</p>
+          {next.location && <p className="text-[15px] text-muted-foreground">{next.location}</p>}
+          <div className="mt-5"><Countdown target={eventTimeMs(next, "00:00")} /></div>
+          <div className="mt-5"><ArrowLink to="/events">Etkinliği incele</ArrowLink></div>
+        </> : <h2 id="next-event-title" className="t-h2 mt-2">Yeni etkinlik yakında</h2>}
+      </aside>
     </section>
 
-    {next && <section className={cn(containerClass, "pb-16 lg:pb-24")}>
-      <div className="grid gap-8 rounded-xl border border-border bg-card p-6 shadow-soft md:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] md:items-center md:gap-12 md:p-10">
-        <div className="min-w-0">
-          <p className="eyebrow">Sıradaki etkinlik</p>
-          <h2 className="t-h1 mt-3">{next.title}</h2>
-          <p className="mt-4 font-medium">{next.date}{next.time ? ` · ${next.time}` : ""}</p>
-          {next.location && <p className="mt-1 text-muted-foreground">{next.location}</p>}
-          <div className="mt-7"><Button asChild variant="outline"><Link to="/events">Etkinliği incele <ArrowRight /></Link></Button></div>
-        </div>
-        <Countdown target={eventTimeMs(next, "00:00")} />
-      </div>
-    </section>}
-
-    {past.length > 0 && <section className={cn(containerClass, "pb-16 lg:pb-24")}>
+    {past.length > 0 && <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading title="Masadan, sahneden, yoldan." copy="Topluluğun son buluşmalarından kısa notlar." />
-      <ul className="mt-10 border-t border-border">
+      <ul className="mt-6 border-t border-border">
         {past.map((e) => <li key={e.id} className="border-b border-border">
-          <Link to="/events" className="group grid gap-x-8 gap-y-2 py-5 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-baseline">
+          <Link to="/events" className="group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
             <p className="text-sm text-muted-foreground">{e.date}</p>
             <div className="min-w-0">
               <h3 className="t-title transition-colors group-hover:text-primary">{e.title}</h3>
               <p className="mt-1 line-clamp-2 text-[15px] leading-6 text-muted-foreground">{e.desc}</p>
             </div>
-            <span className="badge-pill w-fit">{e.tag}</span>
+            <span className={cn("event-tag w-fit", eventCategoryClass(e.tag))}>{e.tag}</span>
           </Link>
         </li>)}
       </ul>
       <div className="mt-6"><ArrowLink to="/events">Detay</ArrowLink></div>
     </section>}
 
-    <section className={cn(containerClass, "pb-16 lg:pb-24")}>
-      <div className="rounded-xl bg-secondary px-6 py-12 text-secondary-foreground md:px-12 md:py-16">
-        <h2 className="t-display max-w-2xl">{t.home_features_title}</h2>
-        <p className="mt-5 max-w-xl text-lg leading-7 text-secondary-foreground/80">{t.footer_tagline} {t.about_stat4_note}</p>
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
-          <Button asChild variant="outline" size="lg" className="border-transparent"><Link to="/contact">İletişim</Link></Button>
+    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
+      <div className="rounded-lg border border-border p-6 md:p-8">
+        <h2 className="t-h1">{t.home_features_title}</h2>
+        <p className="mt-3 max-w-xl leading-7 text-muted-foreground">{t.footer_tagline} {t.about_stat4_note}</p>
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+          <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
+          <Button asChild variant="outline"><Link to="/contact">İletişim</Link></Button>
         </div>
       </div>
     </section>
 
-    <section className={cn(containerClass, "pb-16 lg:pb-24")}>
+    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading title="Katılmadan önce." />
       <div className="mt-8 max-w-3xl"><FaqList limit={4} /></div>
       <div className="mt-6"><Link to="/faq" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-primary underline-offset-4 hover:underline">Tüm soruları gör <ArrowRight className="size-4" /></Link></div>
@@ -161,7 +160,7 @@ function Home() {
 
     <DailyFact facts={data.facts} />
 
-    <section className={cn(containerClass, "pb-16 lg:pb-24")}>
+    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading title="Biraz daha yakından." />
       <div className="mt-8 grid gap-x-12 sm:grid-cols-2">
         {explore.map(([to, label, text]) => <Link key={to} to={to} className="group block border-t border-border py-5">
@@ -171,7 +170,7 @@ function Home() {
       </div>
     </section>
 
-    <section className={cn(containerClass, "pb-16 lg:pb-24")}>
+    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading eyebrow={`@${t.instagram_handle}`} title="Topluluğun içinden." copy="Etkinlik anları, duyurular ve kampüsten notlar için bizi Instagram’da takip et." />
       <div className="mt-8"><InstaPulse /></div>
       <div className="mt-4">

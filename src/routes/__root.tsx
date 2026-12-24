@@ -24,7 +24,7 @@ function NotFoundComponent() {
         <p className="eyebrow">404 · Sayfa bulunamadı</p>
         <h1 className="t-display mt-4 max-w-2xl">Bu sayfa henüz keşfedilmedi.</h1>
         <p className="mt-5 max-w-lg text-lg text-muted-foreground">Bu sayfayı henüz birlikte şekillendirmedik. Belki taşındı, belki hiç var olmadı — ana sayfadan yeniden başlayabilirsin.</p>
-        <div className="mt-8"><Link to="/" className="inline-flex h-11 items-center rounded-full bg-primary px-5 font-medium text-primary-foreground transition-colors hover:bg-primary-hover">Ana sayfaya dön</Link></div>
+        <div className="mt-8"><Link to="/" className="inline-flex h-10 items-center rounded-md bg-primary px-4 font-medium text-primary-foreground transition-colors hover:bg-primary-hover">Ana sayfaya dön</Link></div>
       </div>
     </div>
   );

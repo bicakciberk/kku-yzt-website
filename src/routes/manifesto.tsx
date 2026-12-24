@@ -40,7 +40,7 @@ function Line({ item, index }: { item: (typeof LINES)[number]; index: number }) 
     io.observe(node);
     return () => io.disconnect();
   }, []);
-  return <div ref={ref} className={`manifesto-line ${seen ? "is-seen" : ""} ${index % 2 ? "manifesto-line-alt" : ""}`}>
+  return <div ref={ref} className={`manifesto-line ${seen ? "is-seen" : ""} `}>
     <span className="manifesto-no">{item.no}</span>
     <h2 className="manifesto-word font-display">{item.word}</h2>
     <p className="manifesto-text">{item.text}</p>
@@ -51,14 +51,13 @@ function Line({ item, index }: { item: (typeof LINES)[number]; index: number }) 
 function Manifesto() {
   return <>
     <PageIntro eyebrow="Manifesto" title="Beş cümlede biz."><p>Uzun tanıtım yazıları yerine kısa bir duruş. Aşağı kaydırdıkça cümleler teker teker açılıyor.</p></PageIntro>
-    <section className="mx-auto max-w-5xl px-5 py-16 lg:px-8 lg:py-24">
-      <div className="mb-10 flex justify-end"></div>
+    <section className="mx-auto max-w-5xl px-5 py-8 lg:px-8 lg:py-12">
       {LINES.map((item, i) => <Line key={item.no} item={item} index={i} />)}
     </section>
-    <section className="border-t border-border bg-muted py-20 lg:py-24">
+    <section className="border-t border-border bg-muted py-10 lg:py-12">
       <div className="mx-auto max-w-5xl px-5 lg:px-8">
-        <p className="eyebrow">03 · Sıra sende</p>
-        <h2 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">Bu cümlelerin bir parçası olmak ister misin?</h2>
+        <p className="eyebrow">Sıra sende</p>
+        <h2 className="mt-5 font-display text-2xl leading-tight md:text-3xl">Bu cümlelerin bir parçası olmak ister misin?</h2>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
           <Button asChild variant="outline" size="lg"><Link to="/about">Hakkımızda</Link></Button>

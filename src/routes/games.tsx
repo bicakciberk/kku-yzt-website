@@ -155,7 +155,7 @@ function CodeBreaker(){
   };
 
   return <>
-    <div className="flex items-center gap-3 border-l-2 border-brand-mid pl-4 text-sm font-bold"><CalendarDays className="size-5 text-brand-mid"/><span>{dateKey?dateKey.split("-").reverse().join("."):"Gün yükleniyor"}</span></div>
+    <div className="flex items-center gap-3 text-sm font-bold"><CalendarDays className="size-5 text-brand-mid"/><span>{dateKey?dateKey.split("-").reverse().join("."):"Gün yükleniyor"}</span></div>
     <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div className="min-w-0">
           <div className="game-board mx-auto" style={{"--word-length":answer.length} as CSSProperties} aria-label={`${answer.length} harfli kelime için altı tahmin`}>
@@ -167,11 +167,11 @@ function CodeBreaker(){
           </div>
           {status!=="playing"&&<div className="mt-8 flex justify-center"><Button type="button" size="lg" onClick={share}>{copied?<><Check/>Kopyalandı</>:<><Copy/>Sonucu paylaş</>}</Button></div>}
         </div>
-        <aside className="border-t-2 border-brand-mid pt-5 lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-7">
+        <aside className="border-t border-border pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
           <p className="eyebrow">İstatistik · Bu cihaz</p><div className="mt-6 grid grid-cols-3 gap-3 lg:grid-cols-1">
             {[['Oynanan',stats.played],['Kazanma',`${stats.winRate}%`],['En uzun seri',stats.longest]].map(([label,value],index)=><div key={label} className={cn("game-stat",index===1&&"game-stat-mid",index===2&&"game-stat-pale")}><strong>{value}</strong><span>{label}</span></div>)}
           </div>
-          <div className="mt-8 border border-foreground p-5 text-sm leading-6"><p className="font-bold">Renklerin ipucu</p><div className="mt-4 space-y-3"><p className="flex items-center gap-3"><span className="game-legend-correct size-4"/>Doğru harf, doğru yer</p><p className="flex items-center gap-3"><span className="game-legend-present size-4"/>Doğru harf, farklı yer</p><p className="flex items-center gap-3"><span className="game-legend-absent size-4"/>Bu harf kelimede yok</p></div></div>
+          <div className="mt-8 rounded-lg border border-border p-5 text-sm leading-6"><p className="font-bold">Renklerin ipucu</p><div className="mt-4 space-y-3"><p className="flex items-center gap-3"><span className="game-legend-correct size-4"/>Doğru harf, doğru yer</p><p className="flex items-center gap-3"><span className="game-legend-present size-4"/>Doğru harf, farklı yer</p><p className="flex items-center gap-3"><span className="game-legend-absent size-4"/>Bu harf kelimede yok</p></div></div>
         </aside>
       </div>
   </>;
@@ -203,18 +203,18 @@ function Games(){
   const game=GAMES.find((item)=>item.id===active) ?? GAMES[0];
 
   return <>
-    <section className="motif-section border-b border-border bg-background pt-32 pb-10 md:pt-40 md:pb-14">
+    <section className="motif-section border-b border-border bg-background pt-24 pb-6 md:pt-28 md:pb-8">
       <DecorativeMotif variant="arrow" position="left"/>
-      <div className="motif-content mx-auto max-w-7xl px-5 lg:px-8">
+      <div className="motif-content mx-auto max-w-5xl px-5 lg:px-8">
         <p className="section-kicker">Mini Oyunlar</p>
-        <h1 className="mt-5 font-display text-5xl leading-none font-semibold sm:text-7xl">{game.title}</h1>
+        <h1 className="t-display mt-4">{game.title}</h1>
         <p className="mt-5 max-w-xl leading-7 text-muted-foreground">{game.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-6 flex flex-wrap gap-1">
           {GAMES.map((item)=><button key={item.id} type="button" onClick={()=>setActive(item.id)} className={cn("game-tab",item.id===active&&"game-tab-active")} aria-pressed={item.id===active}>{item.label}</button>)}
         </div>
       </div>
     </section>
-    <section className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-20">
+    <section className="mx-auto max-w-5xl px-5 py-8 lg:px-8 lg:py-10">
       {active==="kod-kirici"?<CodeBreaker/>:active==="ai-evrimi"?<AiEvolution/>:<TuringArena/>}
     </section>
   </>;

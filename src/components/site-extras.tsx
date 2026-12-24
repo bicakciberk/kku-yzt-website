@@ -14,7 +14,7 @@ export function ScrollTopButton() {
   return (
     <button type="button" aria-label="Sayfa başına dön" tabIndex={show ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
-      className={`scroll-top-button fixed bottom-5 right-5 z-40 grid size-12 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg hover:bg-primary-hover ${show ? "is-visible" : ""}`}>
+      className={`scroll-top-button fixed bottom-5 right-5 z-40 grid size-10 place-items-center rounded-md border border-border bg-background text-foreground hover:bg-accent ${show ? "is-visible" : ""}`}>
       <ArrowUp className="size-5" />
     </button>
   );
