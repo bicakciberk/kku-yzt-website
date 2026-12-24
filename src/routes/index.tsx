@@ -151,9 +151,9 @@ function Home() {
           <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
         </article>)}
       </div>
-      <aside className="yzt-hq-scene mx-auto mt-8 min-w-0 max-w-4xl" aria-label="YZT etkinlik salonu">
+      <aside className="yzt-hq-scene mx-auto mt-10 min-w-0 max-w-4xl" aria-label="YZT etkinlik salonu">
         <div className="yzt-hq-card overflow-hidden rounded-lg">
-          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[2/1] w-full object-cover md:aspect-[3/1]" />
+          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[4/3] w-full object-cover object-[center_80%] md:aspect-[2/1]" />
         </div>
         {next && <div className="mt-5 rounded-lg border border-border bg-background p-4">
           <p className="eyebrow">Sıradaki etkinlik</p>

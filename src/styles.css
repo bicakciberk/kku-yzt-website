@@ -290,6 +290,7 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
 }
 @media (min-width: 768px) {
   .home-recent-event-row { grid-template-columns: 9.5rem minmax(0, 1fr) auto; grid-template-areas: "date copy meta"; gap: 32px; }
+  .home-recent-event-date { align-self: start; line-height: 24px; }
 }
 @media (min-width: 768px) { .home-hero-title { font-size: clamp(60px, 6.25vw, 80px); } }
 /* The YZT HQ scene stays fixed and enters softly once. */
