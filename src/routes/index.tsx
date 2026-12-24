@@ -11,7 +11,7 @@ import { eventTimeMs, upcomingEvent } from "@/lib/event-time";
 import { dailyFactIndex, formatTrDate, istanbulDateKey, siteDataQuery, toUiEvents } from "@/lib/site-data";
 import { useSiteText } from "@/lib/site-text";
 import { cn } from "@/lib/utils";
-import studentsSketch from "@/assets/yzt-students-sketch.webp.asset.json";
+import studentsSketch from "@/assets/yzt-students-cartoon.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
