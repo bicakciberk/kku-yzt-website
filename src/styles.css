@@ -245,6 +245,8 @@ body .uppercase{text-transform:none;letter-spacing:0}
 button, .motion-button { transition: scale 120ms ease-out, background-color 180ms ease-out, color 180ms ease-out; }
 button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active { scale: .98; }
 .site-header { border-bottom-color: transparent; transition: border-color 180ms ease-out; }
+.site-header .motion-button { height: 36px; font-size: 14px; }
+.site-header .action-button-text { padding-inline: 16px; }
 .site-header[data-scrolled="true"] { border-bottom-color: var(--border); }
 .motion-menu { opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none; transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms; }
 .motion-menu[data-state="open"] { opacity: 1; transform: none; visibility: visible; pointer-events: auto; }

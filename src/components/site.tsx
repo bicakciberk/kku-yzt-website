@@ -75,7 +75,7 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
-    <div className={cn(containerClass, "flex h-[55px] items-center justify-between gap-3")}>
+    <div className={cn(containerClass, "flex h-[63px] items-center justify-between gap-3")}>
       <div className="flex min-w-0 items-center gap-3">
       <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="YZT ana sayfa">
         <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
@@ -93,7 +93,7 @@ export function SiteHeader() {
       </div>
     </div>
     <div id="mobile-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
-      <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-56px)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
+      <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
       <nav className="flex flex-col" aria-label="Mobil menü">
         {mobileNav.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "my-0.5 py-3 text-ink-secondary")}>{label}</Link>)}
         <Button asChild className="mt-5 w-full"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
