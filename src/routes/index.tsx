@@ -46,6 +46,8 @@ function BeholdFeed() {
   return <behold-widget feed-id="0ljmPNpOP6GlRdpiHIXz" />;
 }
 
+const HALL_PHOTO_URL = "https://behold.pictures/e42fda05890b7ab741a73f3410de8175c9123086d33f71f9978aeabaabda5a9c/eyJ0IjoxLCJ1IjoiVmJTa3lZTld2U2JyaXphbWlzemk1emNPTUhFMyIsImYiOiIwbGptUE5wT1A2R2xSZHBpSElYeiIsInAiOiIxODA5MDQwMzQwMDcwNjg3NSIsImgiOiIxOTFrZGI3In0.jpg?class=squareMedium";
+
 const COUNTDOWN_LABELS = ["Gün", "Saat", "Dakika", "Saniye"] as const;
 
 function Countdown({ target }: { target: number }) {
@@ -91,15 +93,7 @@ function Home() {
   const events = toUiEvents(data.events);
   const next = upcomingEvent(events, Date.now());
   const past = events.filter((e) => e.status === "Geçmiş" && e.id !== next?.id).sort((a, b) => b.iso.localeCompare(a.iso)).slice(0, 4);
-  const explore = [
-    ["/about", "Hakkımızda", t.home_feat_about],
-    ["/team", "Takımımız", t.home_feat_team],
-    ["/events", "Etkinlikler", t.home_feat_events],
-    ["/partners", "İş Ortakları", t.home_feat_partners],
-    ["/yzt-card", "YZT Kart", "Anlaşmalı iş ortaklarındaki güncel öğrenci indirimlerinden yararlan; kartını buradan iste."],
-    ["/games", "Mini Oyunlar", "Günün kelimesini çöz, yapay zekâyı evrimleştir veya insanla makineyi ayırt etmeyi dene."],
-    ["/manifesto", "Manifesto", "Merak ederiz. Deneriz. Üretiriz. Paylaşırız. Birlikte büyürüz."],
-  ] as const;
+
 
   return <>
     <section className={cn(containerClass, "grid gap-10 pb-12 pt-24 md:pt-28 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] lg:items-start lg:gap-14 lg:pb-16")}>
@@ -120,7 +114,10 @@ function Home() {
           {next.location && <p className="text-[15px] text-muted-foreground">{next.location}</p>}
           <div className="mt-5"><Countdown target={eventTimeMs(next, "00:00")} /></div>
           <div className="mt-5"><ArrowLink to="/events">Etkinliği incele</ArrowLink></div>
-        </> : <h2 id="next-event-title" className="t-h2 mt-2">Yeni etkinlik yakında</h2>}
+        </> : <>
+          <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="mt-3 aspect-[4/3] w-full rounded-lg object-cover" />
+          <h2 id="next-event-title" className="t-h2 mt-4">Yeni etkinlik yakında</h2>
+        </>}
       </aside>
     </section>
 
@@ -160,15 +157,6 @@ function Home() {
 
     <DailyFact facts={data.facts} />
 
-    <section className={cn(containerClass, "pb-12 lg:pb-16")}>
-      <SectionHeading title="Biraz daha yakından." />
-      <div className="mt-8 grid gap-x-12 sm:grid-cols-2">
-        {explore.map(([to, label, text]) => <Link key={to} to={to} className="group block border-t border-border py-5">
-          <h3 className="flex items-center gap-1.5 font-semibold">{label}<ArrowRight aria-hidden="true" className="size-4 text-ink-faint transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-primary" /></h3>
-          <p className="mt-1 text-[15px] leading-6 text-muted-foreground">{text}</p>
-        </Link>)}
-      </div>
-    </section>
 
     <section className={cn(containerClass, "pb-12 lg:pb-16")}>
       <SectionHeading eyebrow={`@${t.instagram_handle}`} title="Topluluğun içinden." copy="Etkinlik anları, duyurular ve kampüsten notlar için bizi Instagram’da takip et." />

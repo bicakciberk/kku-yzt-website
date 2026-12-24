@@ -30,7 +30,7 @@ function Resources() {
             <span className={`resource-type ${typeClass[r.type]} ${i % 2 ? "" : ""}`}>{r.type}</span>
             <h3 className="mt-3 font-sans text-2xl leading-tight">{r.title}</h3>
             <p className="mt-3 text-sm leading-6 text-muted-foreground">{r.desc}</p>
-            <span className="mt-6 inline-flex items-center gap-2 border-b border-border pb-1 text-sm font-bold text-brand-dark group-hover:text-brand-light">Kaynağa git <ArrowUpRight className="size-4" /></span>
+            <span className="mt-6 inline-flex items-center gap-2 pb-1 text-sm font-bold text-brand-dark group-hover:text-brand-light">Kaynağa git <ArrowUpRight className="size-4" /></span>
           </a>)}
         </div>
       </div>
