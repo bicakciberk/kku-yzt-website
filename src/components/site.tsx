@@ -77,9 +77,9 @@ export function SiteHeader() {
   return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
     <div className={cn(containerClass, "flex h-[55px] items-center justify-between gap-3")}>
       <div className="flex min-w-0 items-center gap-3">
-      <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="YZT ana sayfa">
-        <span className="grid size-8 place-items-center rounded-md bg-foreground text-xs font-bold tracking-tight text-background">YZT</span>
-        <span className="hidden text-sm font-semibold tracking-tight sm:block">Yapay Zeka Topluluğu</span>
+      <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="YZT ana sayfa">
+        <img src="/favicon.svg" alt="" width={28} height={28} className="size-7 shrink-0" />
+        <span className="min-w-0 max-w-[9rem] text-xs font-semibold tracking-tight sm:max-w-none sm:text-sm">Yapay Zeka Topluluğu</span>
       </Link>
       <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Ana menü">
         {mainNav.slice(0, 4).map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "text-ink-secondary")}>{label}</Link>)}
@@ -108,7 +108,7 @@ export function SiteFooter() {
   return <footer className="border-t border-border bg-background text-ink-secondary">
     <div className={cn(containerClass, "grid gap-10 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-12")}>
       <div className="min-w-0 text-sm">
-        <span className="grid size-9 place-items-center rounded-md bg-foreground text-xs font-bold tracking-tight text-background">YZT</span>
+        <div className="flex items-center gap-2.5"><img src="/favicon.svg" alt="YZT logosu" width={28} height={28} loading="lazy" className="size-7 shrink-0" /><span className="font-semibold text-foreground">Yapay Zeka Topluluğu</span></div>
         <p className="mt-4 max-w-xs font-medium text-foreground">Kırıkkale Üniversitesi Yapay Zeka Topluluğu</p>
         <div className="mt-5 space-y-3">
           <a className="flex items-center gap-2.5 hover:text-primary" href={`mailto:${t.contact_email}`}><Mail className="size-4 shrink-0" /><span className="break-all">{t.contact_email}</span></a>
