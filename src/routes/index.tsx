@@ -50,6 +50,40 @@ const HALL_PHOTO_URL = "https://behold.pictures/e42fda05890b7ab741a73f3410de8175
 
 const COUNTDOWN_LABELS = ["Gün", "Saat", "Dakika", "Saniye"] as const;
 
+function YztConnectionDiagram() {
+  const departments = ["Organizasyon", "Dış İlişkiler", "Sosyal Medya", "Tanıtım"];
+  const activities = ["Atölye", "Seminer", "Söyleşi", "Teknik Gezi"];
+  return <figure className="yzt-connections mt-10" aria-label="YZT departmanları ve etkinlik türleri bağlantı şeması">
+    <svg className="yzt-connections-desktop" viewBox="0 0 960 288" role="img" aria-label="Organizasyon, Dış İlişkiler, Sosyal Medya ve Tanıtım; YZT üzerinden Atölye, Seminer, Söyleşi ve Teknik Gezi ile bağlantılı.">
+      {departments.map((department, i) => {
+        const y = 36 + i * 72;
+        const incoming = `M 190 ${y} C 300 ${y}, 350 144, 436 144`;
+        const outgoing = `M 524 144 C 610 144, 660 ${y}, 770 ${y}`;
+        return <g key={department}>
+          <path className="yzt-connection-line" d={incoming} />
+          <path className="yzt-connection-line" d={outgoing} />
+          {[incoming, outgoing].map((path, side) => <circle key={side} r="3" className={`yzt-connection-dot yzt-connection-dot-${i}`} style={{ offsetPath: `path("${path}")`, animationDuration: `${4 + i * .6}s`, animationDelay: `${-i * 1.1 - side * 2}s` }} />)}
+          <rect className="yzt-connection-card" x="0.5" y={y - 20} width="189" height="40" rx="6" />
+          <text className="yzt-connection-label" x="95" y={y}>{department}</text>
+          <rect className="yzt-connection-card" x="770.5" y={y - 20} width="189" height="40" rx="6" />
+          <text className="yzt-connection-label" x="865" y={y}>{activities[i]}</text>
+        </g>;
+      })}
+      <circle className="yzt-connection-card" cx="480" cy="144" r="44" />
+      <image href="/favicon.svg" x="454" y="118" width="52" height="52" />
+    </svg>
+    <svg className="yzt-connections-mobile" viewBox="0 0 360 352" role="img" aria-label="YZT departmanları: Organizasyon, Dış İlişkiler, Sosyal Medya, Tanıtım. Etkinlik türleri: Atölye, Seminer, Söyleşi, Teknik Gezi.">
+      {[departments, activities].map((labels, group) => labels.map((label, i) => {
+        const x = i % 2 === 0 ? 1 : 189;
+        const y = 8 + Math.floor(i / 2) * 52 + group * 224;
+        return <g key={label}><rect className="yzt-connection-card" x={x} y={y} width="170" height="40" rx="6" /><text className="yzt-connection-label" x={x + 85} y={y + 20}>{label}</text></g>;
+      }))}
+      <circle className="yzt-connection-card" cx="180" cy="170" r="40" />
+      <image href="/favicon.svg" x="156" y="146" width="48" height="48" />
+    </svg>
+  </figure>;
+}
+
 function Countdown({ target }: { target: number }) {
   const [left, setLeft] = useState<number | null>(null);
   useEffect(() => {
@@ -116,8 +150,8 @@ function Home() {
             <div className="mt-4 flex gap-1 border-b border-border pb-2" role="group" aria-label="YZT HQ etkinlik türleri">
               {[["Atölye", "Atölye"], ["Seminer", "Seminer"], ["Gezi", "Teknik Gezi"]].map(([label, category]) => <button key={label} type="button" aria-pressed={hqCategory === category} onClick={() => setHqCategory(hqCategory === category ? null : category ?? null)} className={cn("rounded-md px-2.5 py-1 text-sm hover:bg-accent", hqCategory === category ? "bg-accent font-medium" : "text-muted-foreground")}>{label}</button>)}
             </div>
-            <table className="mt-1 w-full text-left text-[13px]" aria-label="YZT HQ etkinlikleri">
-              <tbody>{hqEvents.map((e) => <tr key={e.id} className="border-b border-border last:border-0">
+            <table className="hq-event-table mt-1 text-left text-[13px]" aria-label="YZT HQ etkinlikleri">
+              <tbody>{hqEvents.map((e) => <tr key={e.id} className="motion-event-row border-b border-border last:border-0">
                 <td className="py-3 pr-2 font-medium"><Link to="/events" className="hover:underline">{e.title}</Link></td>
                 <td className="py-3 text-right"><span className={cn("event-tag", eventCategoryClass(e.tag))}>{e.tag}</span></td>
               </tr>)}</tbody>
@@ -142,7 +176,7 @@ function Home() {
       <SectionHeading title="Masadan, sahneden, yoldan." copy="Topluluğun son buluşmalarından kısa notlar." />
       <ul className="mt-6 border-t border-border">
         {past.map((e) => <li key={e.id} className="border-b border-border">
-          <Link to="/events" className="motion-event-row group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
+          <Link to="/events" className="motion-event-row -mx-4 group grid gap-x-8 gap-y-1.5 py-4 md:grid-cols-[9.5rem_minmax(0,1fr)_auto] md:items-start">
             <p className="text-sm text-muted-foreground">{e.date}</p>
             <div className="min-w-0">
               <h3 className="t-title transition-colors group-hover:text-primary">{e.title}</h3>
@@ -153,6 +187,7 @@ function Home() {
         </li>)}
       </ul>
       <div className="mt-6"><ArrowLink to="/events">Detay</ArrowLink></div>
+      <YztConnectionDiagram />
     </section>}
 
     <section className={cn(containerClass, "pb-12 lg:pb-16")}>
