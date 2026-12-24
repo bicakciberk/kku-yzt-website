@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, Instagram, Mail, MapPin, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, CreditCard, Gamepad2, Handshake, HeartHandshake, HelpCircle, Instagram, Mail, MapPin, Menu, Route, Wrench, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { launchJoinConfetti } from "@/components/join-confetti";
@@ -16,6 +16,16 @@ export function SloganMark() {
 
 const mainNav = [["/about", "Hakkımızda"], ["/team", "Takımımız"], ["/events", "Etkinlikler"], ["/resources", "Kaynaklar"], ["/contact", "İletişim"]] as const;
 const moreNav = [["/games", "Mini Oyunlar"], ["/roadmaps", "Yol Haritaları"], ["/toolbox", "Araç Çantası"], ["/partners", "İş Ortakları"], ["/yzt-card", "YZT Kart"], ["/manifesto", "Manifesto"], ["/sponsor", "Destek Ol"], ["/faq", "SSS"]] as const;
+const moreDetails = [
+  { Icon: Gamepad2, description: "Günün kelimesini çöz." },
+  { Icon: Route, description: "Bir patika seç, adımları sırayla bitir." },
+  { Icon: Wrench, description: "Kurs değil, araç." },
+  { Icon: Handshake, description: "Yerel destek, ortak değer." },
+  { Icon: CreditCard, description: "Topluluğun avantajı cebinde." },
+  { Icon: BookOpen, description: "Merak ederiz. Deneriz. Üretiriz." },
+  { Icon: HeartHandshake, description: "Şirketlere yönelik sponsorluk seçeneklerimiz." },
+  { Icon: HelpCircle, description: "Katılmadan önce en çok sorulanlar." },
+] as const;
 const mobileNav = [...mainNav.slice(0, 4), ...moreNav, mainNav[4]] as const;
 const footerNav = [
   { title: "Topluluk", links: [["/about", "Hakkımızda"], ["/team", "Takımımız"], ["/events", "Etkinlikler"], ["/partners", "İş Ortakları"], ["/join", "Üyelik"]] },
@@ -23,7 +33,7 @@ const footerNav = [
   { title: "Destek", links: [["/yzt-card", "YZT Kart"], ["/sponsor", "Destek Ol"], ["/faq", "SSS"], ["/contact", "İletişim"]] },
 ] as const;
 
-const navLinkClass = "rounded-md px-2.5 py-1.5 text-[15px] transition-colors hover:bg-accent";
+const navLinkClass = "site-nav-link rounded-md px-2 py-1.5 text-sm font-medium transition-colors";
 
 function MoreMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
@@ -38,9 +48,17 @@ function MoreMenu({ pathname }: { pathname: string }) {
   }, [open]);
   const active = moreNav.some(([to]) => to === pathname);
   return <div ref={ref} className="relative">
-    <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="true" className={cn(navLinkClass, "flex items-center gap-1", active ? "font-semibold text-foreground" : "text-ink-secondary")}>Daha Fazla <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} /></button>
-    <div inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-menu absolute right-0 top-full mt-2 w-56 rounded-lg border border-border bg-popover p-1.5 shadow-elevated">
-      {moreNav.map(([to, label]) => <Link key={to} to={to} className={cn("block rounded-sm px-3 py-2 text-[15px] hover:bg-accent", pathname === to ? "font-semibold text-foreground" : "text-ink-secondary")}>{label}</Link>)}
+    <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="more-menu" aria-haspopup="true" data-active={active} className={cn(navLinkClass, "flex items-center gap-1 text-ink-secondary")}>Daha Fazla <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} /></button>
+    <div id="more-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-menu absolute right-0 top-full mt-2 grid w-[520px] grid-cols-2 gap-1 rounded-lg border border-border bg-popover p-2">
+      {moreNav.map(([to, label], i) => {
+        const detail = moreDetails[i];
+        if (!detail) return null;
+        const { Icon, description } = detail;
+        return <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className="site-nav-link flex min-w-0 items-start gap-3 rounded-md px-3 py-3">
+          <Icon aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" strokeWidth={1.5} />
+          <span className="min-w-0"><span className="block text-sm font-medium">{label}</span><span className="mt-0.5 block truncate text-xs text-muted-foreground">{description}</span></span>
+        </Link>;
+      })}
     </div>
   </div>;
 }
@@ -57,24 +75,27 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
-    <div className={cn(containerClass, "flex h-16 items-center justify-between gap-4")}>
+    <div className={cn(containerClass, "flex h-[55px] items-center justify-between gap-3")}>
+      <div className="flex min-w-0 items-center gap-3">
       <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="YZT ana sayfa">
         <span className="grid size-8 place-items-center rounded-md bg-foreground text-xs font-bold tracking-tight text-background">YZT</span>
-        <span className="hidden text-[15px] font-semibold tracking-tight sm:block">Yapay Zeka Topluluğu</span>
+        <span className="hidden text-sm font-semibold tracking-tight sm:block">Yapay Zeka Topluluğu</span>
       </Link>
       <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Ana menü">
-        {mainNav.map(([to, label]) => <Link key={to} to={to} className={cn(navLinkClass, pathname === to ? "font-semibold text-foreground" : "text-ink-secondary")}>{label}</Link>)}
+        {mainNav.slice(0, 4).map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "text-ink-secondary")}>{label}</Link>)}
         <MoreMenu pathname={pathname} />
       </nav>
+      </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Button asChild size="sm" className="hidden rounded-md sm:inline-flex"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
+        <Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined} data-active={pathname === "/contact"} className={cn(navLinkClass, "hidden text-ink-secondary lg:block")}>İletişim</Link>
+        <Button asChild size="sm" className="rounded-md"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
     <div id="mobile-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
-      <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
+      <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-56px)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
       <nav className="flex flex-col" aria-label="Mobil menü">
-        {mobileNav.map(([to, label]) => <Link key={to} to={to} className={cn("border-b border-border py-3 text-base", pathname === to ? "font-semibold" : "text-ink-secondary")}>{label}</Link>)}
+        {mobileNav.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "my-0.5 py-3 text-ink-secondary")}>{label}</Link>)}
         <Button asChild className="mt-5 w-full"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
       </nav>
       </div></div>

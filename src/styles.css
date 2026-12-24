@@ -244,3 +244,12 @@ button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active 
 @keyframes yzt-hq-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 767px) { .yzt-hq-icons { display: none; } .yzt-hq-note { right: 10px; top: 105px; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .yzt-hq-scene, .yzt-hq-icon { animation: none; } }
+
+/* Scoped team card and navigation refinements. */
+:root { --nav-highlight: #F1F1EF; }
+.site-nav-link:hover, .site-nav-link[data-active="true"] { background-color: var(--nav-highlight); }
+.team-member-card { box-sizing: border-box; transition: background-color 200ms ease-out, box-shadow 200ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .team-member-card:hover { background-color: var(--nav-highlight); box-shadow: var(--card-hover-shadow); }
+  .team-member-card.motion-card:hover { transform: none; }
+}

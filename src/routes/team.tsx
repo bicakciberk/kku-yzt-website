@@ -8,7 +8,7 @@ type Member = { id: string; name: string; role: string; program: string; classYe
 
 function MemberCard({ member, sub = false }: { member: Member; sub?: boolean }) {
   const Name = sub ? "h4" : "h3";
-  return <article className="min-w-0">
+  return <article className="team-member-card min-w-0 rounded-lg bg-background p-3">
     {member.photo ? <img src={member.photo} alt={`${member.name} portresi`} className="aspect-square w-full rounded-lg object-cover object-top" loading="lazy" /> : <PhotoPlaceholder label={`${member.name} portresi`} portrait className="aspect-square" />}
     <Name className="mt-3 break-words font-semibold leading-snug">{member.name}</Name>
     <p className="text-sm text-muted-foreground">{member.role}</p>
