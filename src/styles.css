@@ -235,6 +235,13 @@ body .uppercase{text-transform:none;letter-spacing:0}
   .motion-event-row:hover { background-color: var(--event-hover); }
   .motion-event-row:hover .motion-event-arrow { transform: translateX(3px); }
 }
+:root { --action-primary: #000000; --action-primary-hover: #262626; --action-secondary: #F6F5F4; --action-secondary-hover: #EDECEA; --action-primary-text: #FFFFFF; --action-secondary-text: #000000; }
+.action-button-primary { background-color: var(--action-primary); color: var(--action-primary-text); }
+.action-button-primary:hover { background-color: var(--action-primary-hover); }
+.action-button-secondary { background-color: var(--action-secondary); color: var(--action-secondary-text); }
+.action-button-secondary:hover { background-color: var(--action-secondary-hover); }
+.action-button-text:not(.game-key) { height: 44px; padding-inline: 24px; border: 0; border-radius: 9999px; box-shadow: none; font-size: 15px; font-weight: 500; }
+.motion-button .lucide-arrow-right, .motion-button .lucide-arrow-up-right { display: none; }
 button, .motion-button { transition: scale 120ms ease-out, background-color 180ms ease-out, color 180ms ease-out; }
 button:not(:disabled):active, .motion-button:not([aria-disabled="true"]):active { scale: .98; }
 .site-header { border-bottom-color: transparent; transition: border-color 180ms ease-out; }

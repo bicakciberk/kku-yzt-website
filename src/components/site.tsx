@@ -87,8 +87,8 @@ export function SiteHeader() {
       </nav>
       </div>
       <div className="flex shrink-0 items-center gap-2">
-        <Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined} data-active={pathname === "/contact"} className={cn(navLinkClass, "hidden text-ink-secondary lg:block")}>İletişim</Link>
-        <Button asChild size="sm" className="site-header-join rounded-md"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
+        <Button asChild variant="secondary" className="hidden lg:inline-flex"><Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>İletişim</Link></Button>
+        <Button asChild size="sm" className="site-header-join"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
