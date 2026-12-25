@@ -1,122 +1,232 @@
-# YZT Community Hub (35)
+# KKÜYZT — Artificial Intelligence Community
 
-Build a full, production-quality website for a university student community called "YZT" (Yapay Zeka Topluluğu / Artificial Intelligence Community) at Kırıkkale University, in Turkish language, for the domain kkuyzt.com.
+<p align="center">
+  <strong>The digital home of Kırıkkale University's Artificial Intelligence Community.</strong>
+  <br />
+  Bringing students together through technology, innovation, and collaboration.
+  <br /><br />
+  <a href="https://kkuyzt.com">Website</a>
+  &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/kku_yzt/">Instagram</a>
+</p>
 
-STACK — HARD REQUIREMENT
+---
 
-- Plain HTML + CSS, styled with Tailwind CSS utility classes only.
+## Overview
 
-- Do NOT use React, Next.js, Vue, or any JS framework/component library.
+KKÜYZT (Kırıkkale Üniversitesi Yapay Zeka Topluluğu) is the official digital platform of the Artificial Intelligence Community at Kırıkkale University, Türkiye.
 
-- Vanilla JavaScript only, and only where truly needed (mobile nav toggle, slider/carousel, accordion, form validation, smooth scroll, countdown timer). Keep JS minimal and readable.
+The platform was developed to create a central digital space for students interested in artificial intelligence, software development, emerging technologies, and innovation.
 
-- Fully static, multi-page site (separate .html pages linked via a shared navbar/footer), not a single-page app.
+It brings together community information, events, team members, educational resources, interactive experiences, and membership opportunities through a unified web application.
 
-- Fully responsive (mobile-first), fast-loading, no unnecessary heavy libraries.
+The project also includes an authenticated administration dashboard and database-backed content management capabilities, allowing authorized community administrators to maintain and update platform content.
 
-IMAGES — HARD REQUIREMENT
+## Screenshots
 
-- Do NOT generate any AI images or illustrations anywhere on the site (no hero art, no icons made of AI-generated imagery, no decorative AI photos).
+### Homepage
 
-- For every place a photo is needed (hero, event cards, team member photos, partner logos, Instagram feed section), insert a clean, correctly-sized placeholder (a neutral gray/tinted block or a simple <img> tag with a descriptive alt text and a clear placeholder src comment like <!-- REPLACE WITH REAL PHOTO -->), sized and cropped exactly as the real image will be, with proper aspect-ratio classes so no layout will break once real photos are dropped in.
+<img width="100%" alt="KKÜYZT Homepage" src="https://github.com/user-attachments/assets/855c5fd3-21e4-470c-a3c8-c6e1c481f42e" />
 
-- Real photos will be sourced manually afterward from the community's own Instagram account (instagram.com/kku_yzt) — design every image slot with that in mind (natural event/candid photography, not polished stock photography, not AI art).
+### Events
 
-- Icons (nav, UI elements) can use a simple icon set (e.g. Heroicons/Lucide via inline SVG) — that's fine, this restriction is about photographic/illustrative imagery only.
+<img width="100%" alt="Events Page" src="https://github.com/user-attachments/assets/292eec76-aa06-4bf1-a25f-8309116bcd52" />
 
-DESIGN DIRECTION — THIS IS THE MOST IMPORTANT PART
+### Our Team
 
-The site must look like it was designed by a real design studio for a serious student organization — NOT like a generic "AI-generated" template. Actively avoid every cliché associated with "AI" branding:
+<img width="100%" alt="Team Page" src="https://github.com/user-attachments/assets/54ae63ff-315e-421c-a95f-78c94c749573" />
 
-- No purple-to-blue gradients, no glowing neon edges, no glassmorphism-everywhere, no generic neural-network/circuit-board backgrounds, no floating robot/chip icons, no "futuristic" sci-fi fonts, no stock "AI brain" imagery.
+### Administration Dashboard
 
-- Instead: a confident, editorial, slightly minimal design system — think of a well-run student organization or a boutique tech studio, not a sci-fi movie poster. It should feel credible, warm, and human — built by students, for students — while still looking premium and modern.
+<img width="100%" alt="Administration Dashboard" src="https://github.com/user-attachments/assets/30f4471f-0d49-41c4-b67f-23c7c3d78073" />
 
-COLOR THEME
+### Mobile Experience
 
-- Primary accent: warm amber/gold (e.g. #F5A623 / #E8A33D range) — used consistently and sparingly for CTAs, links, active states, and key highlights. Do not use it as a background wash everywhere.
+<p align="center">
+  <img width="280" alt="KKÜYZT Mobile Experience" src="https://github.com/user-attachments/assets/c296f354-6910-482c-92b3-24ff6428bf40" />
+</p>
 
-- Base palette: near-black (e.g. #16161A) for dark sections/text, and a warm off-white (e.g. #FAF8F5) for light sections — avoid pure black/pure white for a warmer, less clinical feel.
+## Key Features
 
-- No gradients as a primary design device; flat color with occasional very subtle, low-contrast tonal shifts is preferred.
+### Community Platform
+- Community introduction, mission, and activities.
+- Dedicated pages for team members and departments.
+- Event listings and community announcements.
+- Membership and contact forms.
+- Partnership and member-benefit information.
 
-- One accent color total — no rainbow palettes, no secondary neon colors competing with the amber.
+### Content Management
+- Authenticated administration dashboard.
+- Database-backed event and team management.
+- Social media content management.
+- Editable homepage and website content.
+- FAQ, timeline, and community information management.
+- Partner and membership-related management features.
 
-TYPOGRAPHY & LAYOUT
+### Interactive Experiences
+- Daily coding challenge and Code Breaker game.
+- Daily knowledge and question features.
+- Interactive learning roadmaps.
+- Educational resources and digital toolkit.
+- Community quizzes and interactive content.
+- YZT Terminal with command palette navigation.
+- YZT Manifesto and additional community experiences.
 
-- One distinctive display/heading font + one clean readable body font (Google Fonts). Strong hierarchy, generous line-height and spacing — no cramped sections.
+### User Experience
+- Responsive desktop and mobile layouts.
+- Consistent design system and reusable components.
+- Dark mode.
+- Accessible navigation and interactive elements.
+- Subtle animations and page transitions.
+- Custom 404 page and page metadata.
 
-- Subtle, tasteful motion only: fade/slide-in on scroll, gentle hover states, smooth transitions. Nothing gimmicky or overloaded.
+## Technology Stack
 
-- Real layout variety per section (don't repeat the same "icon + heading + paragraph in a card" pattern for every block) — mix full-width statements, asymmetric grids, image-led sections (with placeholders as described above), and simple stat rows.
+| Technology | Purpose |
+|---|---|
+| React 19 | UI development |
+| TypeScript | Static typing |
+| TanStack Start | Full-stack React framework |
+| TanStack Router | File-based routing |
+| Vite 8 | Development and build tooling |
+| Tailwind CSS 4 | Utility-first styling |
+| Supabase | Backend services and database integration |
+| PostgreSQL | Relational database |
+| Drizzle ORM | Database ORM and schema tooling |
+| TanStack Query | Server-state management |
+| React Hook Form | Form management |
+| Zod | Schema validation |
+| Vitest | Testing tooling |
+| ESLint | Code quality |
+| Prettier | Code formatting |
+| Bun | Package management and scripts |
 
-SITE STRUCTURE (multi-page, shared navbar + footer)
+## Project Structure
 
-1. Homepage (index.html)
-
-   - Hero section: club name, short one-line mission statement, primary CTA ("Bize Katıl" / join) and secondary CTA ("Instagram'da Takip Et").
-
-   - Image/photo slider placeholder for recent event highlights (correctly sized, ready for real Instagram photos).
-
-   - "Past Events" preview strip (cards with date, title, short description, "Detay" link) — pull 4-5 sample entries with photo placeholders.
-
-   - Three/four feature blocks linking to: About Us, Our Team, Events, Partners/Perks.
-
-   - Countdown block for an upcoming flagship event (days/hours/min/sec).
-
-   - Instagram feed teaser section (grid of placeholder squares) with a follow CTA linking to instagram.com/kku_yzt.
-
-   - Footer with quick links, social icons, contact info, copyright.
-
-2. Hakkımızda (about.html) — mission, story, what the community does (seminars, guest speakers, technical trips, workshops), values.
-
-3. Takımımız (team.html) — board/team members grid: photo placeholder, name, role, department. Group by department (e.g. Dış İlişkiler, Teknik Ekip, Etkinlikler, Sosyal Medya) using clear section headers.
-
-4. Etkinlikler (events.html) — full list/grid of past and upcoming events, each with a photo placeholder, date, tag/category, short description, and a detail link or modal.
-
-5. İş Ortakları / Anlaşmalı Yerler (partners.html) — partner businesses/sponsors offering discounts to members, shown as a clean logo-placeholder/card grid.
-
-6. Üyelik / Katıl (join.html) — simple membership application form (name, department, email, phone, why do you want to join — text area) with client-side validation and a styled success state. No backend required, just wire the form up cleanly.
-
-7. İletişim (contact.html) — contact form + social links + location/meeting info.
-
-CONTENT TONE
-
-- All visible text in natural, contemporary Turkish — no stiff corporate phrasing, no awkward AI-sounding sentences. Short, confident, human copy.
-
-- Use realistic placeholder content (sample event names, team roles, partner names) so the structure is obviously ready to be filled in — but everything should read like a real Turkish student community wrote it.
-
-FUNCTIONALITY DETAILS
-
-- Sticky/transparent-to-solid navbar on scroll, mobile hamburger menu with slide-in panel.
-
-- Reusable, consistent components (buttons, cards, section headers) via repeated Tailwind class patterns.
-
-- Accessible: proper heading hierarchy, alt text on all image placeholders, sufficient color contrast, keyboard-navigable menu.
-
-- Clean 404 page consistent with the design system.
-
-Deliver a cohesive design system across all pages (consistent spacing scale, color tokens, component styles) rather than pages that feel independently designed.
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://kkuyzt.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/34d1e389-01b7-47de-9ddf-e045fd2560f1).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```text
+kku-yzt-website/
+├── .lovable/             # Lovable project configuration
+├── drizzle/              # Database-related files
+├── public/               # Static assets
+├── src/                  # Application source code
+├── supabase/             # Supabase configuration
+│
+├── AGENTS.md             # Development guidelines
+├── DESIGN.md             # Design system documentation
+├── drizzle.config.ts     # Drizzle configuration
+├── package.json          # Dependencies and scripts
+├── roadmap.md            # Development roadmap
+├── vite.config.ts        # Vite configuration
+└── vitest.config.ts      # Vitest configuration
 ```
+
+## Getting Started
+
+### Prerequisites
+
+- [Bun](https://bun.sh/)
+- A [Supabase](https://supabase.com/) project with the required configuration.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/bicakciberk/kku-yzt-website.git
+
+cd kku-yzt-website
+```
+
+### 2. Install dependencies
+
+```bash
+bun install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+SUPABASE_PROJECT_ID=
+SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_URL=
+
+VITE_SUPABASE_PROJECT_ID=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+VITE_SUPABASE_URL=
+```
+
+Fill in the values using your Supabase project configuration.
+
+**Security:** Never commit your `.env` file. Do not expose secret keys, service-role credentials, database passwords, or other privileged credentials. Only publishable keys intended for browser use should be exposed through `VITE_` variables.
+
+### 4. Start the development server
+
+```bash
+bun run dev
+```
+
+The application will be available at the local development URL printed in your terminal.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `bun run dev` | Start the development server |
+| `bun run build` | Build the production application |
+| `bun run build:dev` | Create a development-mode build |
+| `bun run preview` | Preview the production build |
+| `bun run lint` | Run ESLint |
+| `bun run format` | Format the codebase with Prettier |
+
+## Design System
+
+The project follows a consistent design system documented in [`DESIGN.md`](./DESIGN.md).
+
+Its design approach focuses on:
+
+- Clear visual hierarchy and readable typography.
+- Consistent spacing, colors, and component styles.
+- Responsive layouts across different screen sizes.
+- Reusable interface components.
+- Purposeful interactions and subtle motion.
+- A clean, content-focused visual experience.
+
+## Development & Roadmap
+
+The project is developed through a GitHub-integrated workflow with [Lovable](https://lovable.dev/), keeping the development environment and repository synchronized.
+
+The repository contains the source code, configuration, design documentation, and development history.
+
+For implementation progress and planned improvements, see [`roadmap.md`](./roadmap.md).
+
+Development guidelines are available in [`AGENTS.md`](./AGENTS.md).
+
+## Contributing
+
+Suggestions, bug reports, and improvements are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Implement your changes.
+4. Run the available quality checks.
+5. Submit a pull request with a clear description.
+
+Please follow the existing code conventions and design guidelines.
+
+## Acknowledgements
+
+Developed for the Kırıkkale University Artificial Intelligence Community.
+
+A student-driven project built to make technology, learning, and collaboration more accessible within the university community.
+
+---
+
+<p align="center">
+  <strong>KKÜYZT</strong>
+  <br />
+  Built by students, for students.
+  <br /><br />
+  <a href="https://kkuyzt.com">kkuyzt.com</a>
+</p>
