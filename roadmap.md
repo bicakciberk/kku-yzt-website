@@ -59,3 +59,5 @@ tail -3 roadmap.md
 - [x] Takım fotoğraflarının kişiye özel kırpımını ve Fatma Nur Güzel'in alt merkez yakınlaştırmasını doğrula.
 - [x] Favicon bağlantısını v=2 ile yenile, eski ICO olmadığını ve 180px Apple simgesini doğrula.
 - [x] Yalnız 768px altı: komut düğmesi/not/üst katılım düğmesini gizle, HQ tablo sınırlarını ve sekme filtrelerini doğrula; masaüstünü koru.
+
+- [x] Ana sayfa: tek ana buton ve Instagram metin bağlantısı, fotoğraf–kart sırası, renkli başlık ikonları ve hafif logo nabzı; mobil ve hareket azaltma kontrolü.

@@ -71,7 +71,7 @@ function YztConnectionDiagram() {
         </g>;
       })}
       <circle className="yzt-connection-card" cx="480" cy="144" r="44" />
-      <image href="/favicon.svg" x="454" y="118" width="52" height="52" />
+      <image className="yzt-connection-logo" href="/favicon.svg" x="454" y="118" width="52" height="52" />
     </svg>
     <svg className="yzt-connections-mobile" viewBox="0 0 360 352" role="img" aria-label="YZT departmanları: Organizasyon, Dış İlişkiler, Sosyal Medya, Tanıtım. Etkinlik türleri: Atölye, Seminer, Söyleşi, Teknik Gezi.">
       {[departments, activities].map((labels, group) => labels.map((label, i) => {
@@ -80,7 +80,7 @@ function YztConnectionDiagram() {
         return <g key={label}><rect className="yzt-connection-card" x={x} y={y} width="170" height="40" rx="6" /><text className="yzt-connection-label" x={x + 85} y={y + 20}>{label}</text></g>;
       }))}
       <circle className="yzt-connection-card" cx="180" cy="170" r="40" />
-      <image href="/favicon.svg" x="156" y="146" width="48" height="48" />
+      <image className="yzt-connection-logo" href="/favicon.svg" x="156" y="146" width="48" height="48" />
     </svg>
   </figure>;
 }
@@ -137,21 +137,10 @@ function Home() {
         <p className="home-hero-description mx-auto mt-5 max-w-xl text-[17px] leading-7 md:text-[20px]">{t.home_hero_text}</p>
         <div className="home-hero-actions mt-7 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
           <Button asChild><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl <ArrowRight /></Link></Button>
-          <Button asChild variant="outline"><a href={t.instagramUrl} target="_blank" rel="noreferrer"><Instagram />Instagram'da Takip Et</a></Button>
+          <a className="home-hero-instagram" href={t.instagramUrl} target="_blank" rel="noopener noreferrer"><Instagram aria-hidden="true" />Instagram'da Takip Et<ArrowRight aria-hidden="true" /></a>
         </div>
       </div>
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:mt-[72px] md:grid-cols-3" role="group" aria-label="Topluluk etkinlikleri">
-        {[
-          { title: "Atölye", Icon: Wrench, description: t.about_work_atolye, iconClass: "home-hero-icon-workshop" },
-          { title: "Seminer", Icon: Mic2, description: t.about_work_seminer, iconClass: "home-hero-icon-seminar" },
-          { title: "Gezi", Icon: Bus, description: t.about_work_gezi, iconClass: "home-hero-icon-trip" },
-        ].map(({ title, Icon, description, iconClass }) => <article key={title} className="rounded-lg border border-border bg-background p-5">
-          <Icon aria-hidden="true" className={cn("size-6", iconClass)} strokeWidth={1.75} />
-          <h2 className="mt-3 t-title">{title}</h2>
-          <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-        </article>)}
-      </div>
-      <aside className="yzt-hq-scene mx-auto mt-10 min-w-0 max-w-4xl" aria-label="YZT etkinlik salonu">
+      <aside className="yzt-hq-scene mx-auto mt-12 md:mt-[72px] min-w-0 max-w-4xl" aria-label="YZT etkinlik salonu">
         <div className="yzt-hq-card overflow-hidden rounded-lg">
           <img src={HALL_PHOTO_URL} alt="YZT etkinliğinde dolu salon" width={700} height={700} fetchPriority="high" className="aspect-[4/3] w-full object-cover object-[center_80%] md:aspect-[2/1]" />
         </div>
@@ -162,6 +151,17 @@ function Home() {
           <div className="mt-4"><Countdown target={eventTimeMs(next, "00:00")} /></div>
         </div>}
       </aside>
+      <div className="mx-auto mt-10 grid max-w-4xl gap-4 md:grid-cols-3" role="group" aria-label="Topluluk etkinlikleri">
+        {[
+          { title: "Atölye", Icon: Wrench, description: t.about_work_atolye, iconClass: "home-hero-icon-workshop" },
+          { title: "Seminer", Icon: Mic2, description: t.about_work_seminer, iconClass: "home-hero-icon-seminar" },
+          { title: "Gezi", Icon: Bus, description: t.about_work_gezi, iconClass: "home-hero-icon-trip" },
+        ].map(({ title, Icon, description, iconClass }) => <article key={title} className="rounded-lg border border-border bg-background p-5">
+          <Icon aria-hidden="true" className={cn("size-6", iconClass)} strokeWidth={1.75} />
+          <h2 className="mt-3 t-title">{title}</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
+        </article>)}
+      </div>
     </section>
 
     {past.length > 0 && <section className={cn(containerClass, "pb-12 lg:pb-16")}>
@@ -187,7 +187,11 @@ function Home() {
 
     <section aria-labelledby="community-sketch-title" className="w-full bg-background pb-12 lg:pb-16">
       <div className={cn(containerClass, "text-center")}>
-        <h2 id="community-sketch-title" className="mx-auto max-w-4xl text-[32px] font-bold leading-tight tracking-tight md:text-[48px]">Merak ederiz. Deneriz. Üretiriz.</h2>
+        <h2 id="community-sketch-title" className="community-sketch-heading mx-auto text-[32px] font-bold leading-tight tracking-tight md:text-[48px]" aria-label="Merak ederiz. Deneriz. Üretiriz.">
+          <span className="community-phrase community-curiosity"><span className="community-icon-entry"><svg className="community-verb-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M30 28 45 41a4 4 0 0 1-6 6L26 32Z" fill="currentColor" /><circle cx="19" cy="19" r="15" fill="currentColor" /><circle cx="19" cy="19" r="9" fill="var(--background)" /></svg></span><span className="community-verb">Merak ederiz.</span></span>{" "}
+          <span className="community-phrase community-experiment"><span className="community-icon-entry"><svg className="community-verb-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v5h-3v11l15 21a4 4 0 0 1-3 6H8a4 4 0 0 1-3-6l15-21V8h-3Z" fill="currentColor" /><path d="M22 10h4v10l-8 12h12l-8-12Z" fill="var(--background)" /><circle cx="19" cy="38" r="2" fill="var(--background)" /></svg></span><span className="community-verb">Deneriz.</span></span>{" "}
+          <span className="community-phrase community-create"><span className="community-icon-entry"><svg className="community-verb-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2C14 11 13 22 16 33h16c3-11 2-22-8-31ZM14 21 5 31v11l11-9Zm20 0 9 10v11l-11-9ZM20 36h8l-4 11Z" fill="currentColor" /><circle cx="24" cy="18" r="5" fill="var(--background)" /></svg></span><span className="community-verb">Üretiriz.</span></span>
+        </h2>
         <img src={studentsSketch.url} alt="Laptopta kod yazan, el kaldırıp fikrini paylaşan ve küçük bir robotla çalışan üç öğrencinin siyah-beyaz el çizimi" width={2160} height={720} loading="lazy" className="mx-auto mt-8 h-auto w-full object-contain md:mt-10" />
         <div className="mt-6 md:mt-8">
           <p className="mb-4 text-muted-foreground">Tüm bölümlere açık, ücretsiz ve ön koşulsuz.</p>
