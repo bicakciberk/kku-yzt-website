@@ -67,6 +67,9 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 0);
@@ -74,6 +77,22 @@ export function SiteHeader() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  // Move focus into the mobile menu when it opens, and back to the toggle only after
+  // it has been open, so keyboard and screen-reader users are never stranded outside
+  // the navigation and focus is not stolen on initial load.
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      mobileMenuRef.current?.querySelector<HTMLElement>('a[href], button')?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      toggleRef.current?.focus();
+    }
+  }, [open]);
+  const closeMobileMenu = () => {
+    setOpen(false);
+    toggleRef.current?.focus();
+  };
   return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
     <div className={cn(containerClass, "flex h-[63px] items-center justify-between gap-3")}>
       <div className="flex min-w-0 items-center gap-3">
@@ -89,10 +108,10 @@ export function SiteHeader() {
       <div className="flex shrink-0 items-center gap-2">
         <Button asChild variant="secondary" className="hidden lg:inline-flex"><Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>İletişim</Link></Button>
         <Button asChild size="sm" className="site-header-join"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
+        <Button ref={toggleRef} variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
-    <div id="mobile-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
+    <div id="mobile-menu" ref={mobileMenuRef} inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} onKeyDown={(event) => { if (event.key === "Escape") closeMobileMenu(); }} className="motion-mobile-menu lg:hidden">
       <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
       <nav className="flex flex-col" aria-label="Mobil menü">
         {mobileNav.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "my-0.5 py-3 text-ink-secondary")}>{label}</Link>)}
