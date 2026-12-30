@@ -22,6 +22,22 @@ It brings together community information, events, team members, educational reso
 
 The project also includes an authenticated administration dashboard and database-backed content management capabilities, allowing authorized community administrators to maintain and update platform content.
 
+## Contributors
+
+We appreciate everyone who has contributed to the development of the KKÜYZT website.
+
+<a href="https://github.com/Sukun088">
+  <img src="https://github.com/Sukun088.png" width="80" alt="Sukun088"/>
+</a>
+
+**[Sukun088](https://github.com/Sukun088)**
+
+Thank you for helping us improve the accessibility of our website!
+
+---
+
+Want to contribute? Check out our [Contributing Guidelines](CONTRIBUTING.md).
+
 ## Screenshots
 
 ### Homepage
