@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, ChevronDown, CreditCard, Gamepad2, Handshake, HeartHandshake, HelpCircle, Instagram, Mail, MapPin, Menu, Route, Wrench, X } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { launchJoinConfetti } from "@/components/join-confetti";
 import { cn } from "@/lib/utils";
@@ -65,6 +65,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const mobileTrigger = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => setOpen(false), [pathname]);
@@ -74,6 +75,13 @@ export function SiteHeader() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  function handleMobileKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
+    if (!open || event.key !== "Escape" || event.defaultPrevented) return;
+    event.preventDefault();
+    setOpen(false);
+    mobileTrigger.current?.focus();
+  }
+
   return <header data-scrolled={scrolled} className="site-header fixed inset-x-0 top-0 z-50 border-b bg-card">
     <div className={cn(containerClass, "flex h-[63px] items-center justify-between gap-3")}>
       <div className="flex min-w-0 items-center gap-3">
@@ -89,10 +97,10 @@ export function SiteHeader() {
       <div className="flex shrink-0 items-center gap-2">
         <Button asChild variant="secondary" className="hidden lg:inline-flex"><Link to="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>İletişim</Link></Button>
         <Button asChild size="sm" className="site-header-join"><Link to="/join" onClick={(event) => launchJoinConfetti(event.currentTarget)}>Bize Katıl</Link></Button>
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
+        <Button ref={mobileTrigger} onKeyDown={handleMobileKeyDown} variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Menüyü kapat" : "Menüyü aç"}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
-    <div id="mobile-menu" inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
+    <div id="mobile-menu" onKeyDown={handleMobileKeyDown} inert={!open} aria-hidden={!open} data-state={open ? "open" : "closed"} className="motion-mobile-menu lg:hidden">
       <div className="min-h-0 overflow-hidden"><div className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-border bg-card px-5 pb-6 pt-2">
       <nav className="flex flex-col" aria-label="Mobil menü">
         {mobileNav.map(([to, label]) => <Link key={to} to={to} aria-current={pathname === to ? "page" : undefined} data-active={pathname === to} className={cn(navLinkClass, "my-0.5 py-3 text-ink-secondary")}>{label}</Link>)}
