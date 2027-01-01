@@ -1,4 +1,4 @@
-# KKÜYZT — Artificial Intelligence Community
+# KKUYZT — Artificial Intelligence Community
 
 <p align="center">
   <strong>The digital home of Kırıkkale University's Artificial Intelligence Community.</strong>
@@ -14,7 +14,7 @@
 
 ## Overview
 
-KKÜYZT (Kırıkkale Üniversitesi Yapay Zeka Topluluğu) is the official digital platform of the Artificial Intelligence Community at Kırıkkale University, Türkiye.
+KKUYZT (Kırıkkale Üniversitesi Yapay Zeka Topluluğu) is the official digital platform of the Artificial Intelligence Community at Kırıkkale University, Türkiye.
 
 The platform was developed to create a central digital space for students interested in artificial intelligence, software development, emerging technologies, and innovation.
 
@@ -24,7 +24,7 @@ The project also includes an authenticated administration dashboard and database
 
 ## Contributors
 
-We appreciate everyone who has contributed to the development of the KKÜYZT website.
+We appreciate everyone who has contributed to the development of the KKUYZT website.
 
 <a href="https://github.com/Sukun088">
   <img src="https://github.com/Sukun088.png" width="80" alt="Sukun088"/>
@@ -42,7 +42,7 @@ Want to contribute? Check out our [Contributing Guidelines](CONTRIBUTING.md).
 
 ### Homepage
 
-<img width="100%" alt="KKÜYZT Homepage" src="https://github.com/user-attachments/assets/855c5fd3-21e4-470c-a3c8-c6e1c481f42e" />
+<img width="100%" alt="KKUYZT Homepage" src="https://github.com/user-attachments/assets/855c5fd3-21e4-470c-a3c8-c6e1c481f42e" />
 
 ### Events
 
@@ -59,7 +59,7 @@ Want to contribute? Check out our [Contributing Guidelines](CONTRIBUTING.md).
 ### Mobile Experience
 
 <p align="center">
-  <img width="280" alt="KKÜYZT Mobile Experience" src="https://github.com/user-attachments/assets/c296f354-6910-482c-92b3-24ff6428bf40" />
+  <img width="280" alt="KKUYZT Mobile Experience" src="https://github.com/user-attachments/assets/c296f354-6910-482c-92b3-24ff6428bf40" />
 </p>
 
 ## Key Features
@@ -222,7 +222,7 @@ Development guidelines are available in [`AGENTS.md`](./AGENTS.md).
 We welcome contributions from developers around the world!
 
 Whether you're a student, developer, designer, or open-source enthusiast,
-you can help improve KKÜYZT.
+you can help improve KKUYZT.
 
 - Read our [Contributing Guide](CONTRIBUTING.md).
 - Explore [Good First Issues](https://github.com/bicakciberk/kku-yzt-website/labels/good%20first%20issue).
@@ -242,7 +242,7 @@ A student-driven project built to make technology, learning, and collaboration m
 ---
 
 <p align="center">
-  <strong>KKÜYZT</strong>
+  <strong>KKUYZT</strong>
   <br />
   Built by students, for students.
   <br /><br />
