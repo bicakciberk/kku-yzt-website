@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { containerClass, eventCategoryClass, PageIntro, SloganMark } from "@/components/site";
 import { downloadIcs, googleCalendarUrl } from "@/lib/calendar";
+import { filterAndSortEvents } from "@/lib/event-list";
 import { siteDataQuery, toUiEvents, type UiEvent } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +32,7 @@ function Events() {
   const { data } = useSuspenseQuery(siteDataQuery);
   const events = toUiEvents(data.events);
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("Tümü");
-  const shown = filter === "Tümü" ? events : events.filter((e) => e.status === filter);
+  const shown = filterAndSortEvents(events, filter);
   return <>
     <PageIntro eyebrow="Etkinlikler" title="Dinle, dene, birlikte üret."><p>Seminerlerden teknik gezilere kadar her buluşma yeni bir soru ve yeni bir bağlantı için.</p></PageIntro>
     <section className={cn(containerClass, "pb-12 lg:pb-16")}>
