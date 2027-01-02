@@ -29,8 +29,11 @@ We appreciate everyone who has contributed to the development of the KKUYZT webs
 <a href="https://github.com/Sukun088">
   <img src="https://github.com/Sukun088.png" width="80" alt="Sukun088"/>
 </a>
+<a href="https://github.com/Adhithyan411">
+  <img src="https://github.com/Adhithyan411.png" width="80" alt="Adhithyan411"/>
+</a>
 
-**[Sukun088](https://github.com/Sukun088)**
+**[Sukun088](https://github.com/Sukun088)** · **[Adhithyan411](https://github.com/Adhithyan411)**
 
 Thank you for helping us improve the accessibility of our website!
 
